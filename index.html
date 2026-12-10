@@ -564,282 +564,23 @@
                     </div>
 
                     <!-- 4 Voor & Na Vergelijkingskaarten (voor-1.jpg / na-1.jpg t/m voor-4.jpg / na-4.jpg) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- 4 Voor & Na Vergelijkingskaarten met automatische wissel en klikbaar lijstje per kaart -->
+                    <div id="ba-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
 
-                        <!-- Vergelijking 1: Kleuring & Highlights -->
-                        <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="kleuring">
-                            <div>
-                                <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
-                                    <!-- NA-laag (volledige achtergrond) -->
-                                    <div class="absolute inset-0">
-                                        <img
-                                            src="na-1.jpg"
-                                            alt="Na behandeling – Kleuring & Highlights"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">na-1.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Stralende Kleur &amp; Glans</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">na-1.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- VOOR-laag (geclipt op basis van schuifbalk) -->
-                                    <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                                        <img
-                                            src="voor-1.jpg"
-                                            alt="Voor behandeling – Kleuring & Highlights"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">voor-1.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Uitgroei &amp; Doffe Lengtes</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">voor-1.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Verticale scheidingslijn -->
-                                    <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
-
-                                    <!-- Labels Voor & Na -->
-                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
-                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
-
-                                    <!-- Schuifbalk -->
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        value="50"
-                                        aria-label="Vergelijk Voor en Na voor Kleuring en Highlights"
-                                        oninput="updateComparisonCard(this)"
-                                        class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
-                                    />
-                                </div>
-
-                                <div class="p-5">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">Kleuring &amp; Highlights</span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
-                                        </div>
-                                    </div>
-                                    <h4 class="font-serif text-xl font-bold text-espresso">Zachte Highlights &amp; Natuurlijke Glans</h4>
-                                    <p class="text-xs text-muted mt-1">Naadloze overgang en frisse glans met verzorgende nabehandeling.</p>
-                                </div>
-                            </div>
+                    <!-- Auto-wissel bediening & status -->
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted bg-blushbg/90 px-4 py-3 rounded-2xl border border-gold/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                            <span id="auto-cycle-status">Automatische wissel actief (wisselt elke 5 seconden; pauzeert bij klikken)</span>
                         </div>
-
-                        <!-- Vergelijking 2: Styling & Bruid -->
-                        <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="styling">
-                            <div>
-                                <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
-                                    <div class="absolute inset-0">
-                                        <img
-                                            src="na-2.jpg"
-                                            alt="Na behandeling – Styling & Bruid"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">na-2.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Verzorgde Bruids- &amp; Feeststyling</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">na-2.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                                        <img
-                                            src="voor-2.jpg"
-                                            alt="Voor behandeling – Styling & Bruid"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">voor-2.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Ongestyled Haar Vooraf</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">voor-2.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
-                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
-                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
-
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        value="50"
-                                        aria-label="Vergelijk Voor en Na voor Styling en Bruid"
-                                        oninput="updateComparisonCard(this)"
-                                        class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
-                                    />
-                                </div>
-
-                                <div class="p-5">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">Styling &amp; Bruid</span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
-                                        </div>
-                                    </div>
-                                    <h4 class="font-serif text-xl font-bold text-espresso">Elegante Bruidslook &amp; Waves</h4>
-                                    <p class="text-xs text-muted mt-1">Langdurige hold en zachte slag afgestemd op jouw outfit en gelegenheid.</p>
-                                </div>
-                            </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="toggle-auto-cycle-btn" onclick="toggleAutoCycle()" class="px-3 py-1 rounded-full bg-blushsoft hover:bg-blushdeep border border-gold/40 font-heading text-[11px] font-semibold text-espresso cursor-pointer">
+                                Pauzeer auto-wissel
+                            </button>
                         </div>
-
-                        <!-- Vergelijking 3: Extensions & Verzorging -->
-                        <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="extensions">
-                            <div>
-                                <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
-                                    <div class="absolute inset-0">
-                                        <img
-                                            src="na-3.jpg"
-                                            alt="Na behandeling – Hairextensions & Volume"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">na-3.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Volheid &amp; Extra Lengte</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">na-3.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                                        <img
-                                            src="voor-3.jpg"
-                                            alt="Voor behandeling – Hairextensions & Volume"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">voor-3.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Fijner of Korter Haar</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">voor-3.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
-                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
-                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
-
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        value="50"
-                                        aria-label="Vergelijk Voor en Na voor Hairextensions"
-                                        oninput="updateComparisonCard(this)"
-                                        class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
-                                    />
-                                </div>
-
-                                <div class="p-5">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">Extensions &amp; Verzorging</span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
-                                        </div>
-                                    </div>
-                                    <h4 class="font-serif text-xl font-bold text-espresso">Onzichtbare Extensions op Maat</h4>
-                                    <p class="text-xs text-muted mt-1">Natuurlijke integratie in kleur en structuur voor meer volume of lengte.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Vergelijking 4: Haarbehandeling & Herstel -->
-                        <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="extensions">
-                            <div>
-                                <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
-                                    <div class="absolute inset-0">
-                                        <img
-                                            src="na-4.jpg"
-                                            alt="Na behandeling – Herstel & Verzorging"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">na-4.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Soepel &amp; Intensief Gevoed</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">na-4.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                                        <img
-                                            src="voor-4.jpg"
-                                            alt="Voor behandeling – Herstel & Verzorging"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                        />
-                                        <div class="hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                            <span class="mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">voor-4.jpg</span>
-                                            <p class="font-serif text-lg font-bold text-espresso mt-2">Droge Punten &amp; Pluis</p>
-                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="font-semibold">voor-4.jpg</span> in dezelfde map</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
-                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
-                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
-
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        value="50"
-                                        aria-label="Vergelijk Voor en Na voor Haarbehandeling"
-                                        oninput="updateComparisonCard(this)"
-                                        class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
-                                    />
-                                </div>
-
-                                <div class="p-5">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">Extensions &amp; Verzorging</span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
-                                            <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
-                                        </div>
-                                    </div>
-                                    <h4 class="font-serif text-xl font-bold text-espresso">Diepe Verzorging &amp; Herstelmasker</h4>
-                                    <p class="text-xs text-muted mt-1">Meer souplesse, minder pluis en een gezonde uitstraling van aanzet tot punt.</p>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
 
-                    <!-- Tip-blok voor lokale Voor & Na foto's -->
-                    <div class="mt-7 p-4 sm:p-5 rounded-2xl bg-blushsoft/75 border border-gold/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
-                        <p class="leading-relaxed">
-                            <strong class="text-espresso">Tip voor eigen Voor &amp; Na foto's:</strong> Zet jouw foto's in dezelfde map als <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">voor-1.jpg</code> / <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">na-1.jpg</code> t/m <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">voor-4.jpg</code> / <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">na-4.jpg</code> — de schuifbalk werkt dan direct op echte foto's.
-                        </p>
-                        <a href="https://www.instagram.com/hairbykiarax?gwpx=and5bWd2bG94b2d3" target="_blank" rel="noopener" class="shrink-0 font-semibold text-golddark hover:underline">
-                            Bekijk @hairbykiarax →
-                        </a>
                     </div>
-                </div>
 
             </div>
         </section>
@@ -1508,5 +1249,269 @@
             window.location.href = `mailto:info@hairbykiara.nl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
     </script>
+<script>
+        // Sets per Voor & Na kaart: elke kaart heeft een klikbaar lijstje met sets (bijv. 1, 2, 3, 4)
+        // en wisselt automatisch tussen de sets en/of voor- en na-weergave.
+        const BA_CARD_SETS = [
+            {
+                id: 'kleuring',
+                category: 'kleuring',
+                categoryLabel: 'Kleuring & Highlights',
+                title: 'Zachte Highlights & Natuurlijke Glans',
+                caption: 'Naadloze overgang en frisse glans met verzorgende nabehandeling.',
+                sets: [
+                    { label: '1 · Highlights', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Uitgroei & Doffe Lengtes', afterTitle: 'Stralende Kleur & Glans' },
+                    { label: '2 · Balayage', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Zonder Diepte of Glans', afterTitle: 'Zachte Dimensionale Look' },
+                    { label: '3 · Toner & Glans', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Warme / Ongelijkmatige Tint', afterTitle: 'Frisse, Egale Ondertoon' },
+                    { label: '4 · Salonresultaat', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Voor Behandeling', afterTitle: 'Na Behandeling' }
+                ]
+            },
+            {
+                id: 'styling',
+                category: 'styling',
+                categoryLabel: 'Styling & Bruid',
+                title: 'Elegante Bruidslook & Waves',
+                caption: 'Langdurige hold en zachte slag afgestemd op outfit en gelegenheid.',
+                sets: [
+                    { label: '1 · Waves', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Ongestyled Haar Vooraf', afterTitle: 'Verzorgde Bruids- & Feeststyling' },
+                    { label: '2 · Soft Glam', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Natuurlijk Los Haar', afterTitle: 'Luchtige Krullen & Glans' },
+                    { label: '3 · Opsteek / Bruid', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Basis Voorbereiding', afterTitle: 'Verfijnde Bruidsafwerking' },
+                    { label: '4 · Föhnstyling', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Zonder Volume', afterTitle: 'Veerkrachtige Salonföhn' }
+                ]
+            },
+            {
+                id: 'extensions',
+                category: 'extensions',
+                categoryLabel: 'Extensions & Verzorging',
+                title: 'Onzichtbare Extensions op Maat',
+                caption: 'Natuurlijke integratie in kleur en structuur voor meer volume of lengte.',
+                sets: [
+                    { label: '1 · Volume & Lengte', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Fijner of Korter Haar', afterTitle: 'Volheid & Extra Lengte' },
+                    { label: '2 · Kleurmatch', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Eigen Basiskleur', afterTitle: 'Naadloze Kleuroverloop' },
+                    { label: '3 · Valling', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Kortere Coupé', afterTitle: 'Weelderige Lengte' },
+                    { label: '4 · Afwerking', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Voor Plaatsing', afterTitle: 'Gestyled Eindresultaat' }
+                ]
+            },
+            {
+                id: 'verzorging',
+                category: 'extensions',
+                categoryLabel: 'Extensions & Verzorging',
+                title: 'Diepe Verzorging & Herstelmasker',
+                caption: 'Meer souplesse, minder pluis en een gezonde uitstraling van aanzet tot punt.',
+                sets: [
+                    { label: '1 · Herstelmasker', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Droge Punten & Pluis', afterTitle: 'Soepel & Intensief Gevoed' },
+                    { label: '2 · Glanskuur', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Vermoeide Haarvezel', afterTitle: 'Spiegelglans & Zachtheid' },
+                    { label: '3 · Hydratatie', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Stugge Lengtes', afterTitle: 'Soepel Vallend Haar' },
+                    { label: '4 · Salonfinish', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Voor Verzorging', afterTitle: 'Gezonde Uitstraling' }
+                ]
+            }
+        ];
+
+        let autoCycleEnabled = true;
+        let autoCycleTimer = null;
+
+        function renderBaGallery() {
+            const container = document.getElementById('ba-gallery-grid');
+            if (!container) return;
+
+            container.innerHTML = BA_CARD_SETS.map((card, cIdx) => {
+                const firstSet = card.sets[0];
+                const listItemsHtml = card.sets.map((s, sIdx) => {
+                    const isFirst = sIdx === 0;
+                    return `
+                        <li>
+                            <button
+                                type="button"
+                                data-set-index="${sIdx}"
+                                onclick="selectCardSet(${cIdx}, ${sIdx}, true)"
+                                class="ba-set-item w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                                    isFirst
+                                        ? 'bg-blushsoft border border-gold/55 text-espresso font-semibold'
+                                        : 'bg-ivory hover:bg-blushsoft/60 border border-blushdeep text-muted'
+                                }"
+                            >
+                                <span class="truncate">${s.label}</span>
+                                <span class="text-[10px] font-heading uppercase tracking-wider text-golddark shrink-0">${isFirst ? 'Actief' : 'Bekijk'}</span>
+                            </button>
+                        </li>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}" data-active-set="0">
+                        <div>
+                            <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
+                                <!-- NA-laag -->
+                                <div class="absolute inset-0">
+                                    <img
+                                        src="${firstSet.afterSrc}"
+                                        alt="Na behandeling – ${card.title}"
+                                        class="ba-after-img w-full h-full object-cover object-top"
+                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                    <div class="ba-after-fallback hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
+                                        <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${firstSet.afterSrc}</span>
+                                        <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${firstSet.afterTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-after-file-txt font-semibold">${firstSet.afterSrc}</span> in dezelfde map</p>
+                                    </div>
+                                </div>
+
+                                <!-- VOOR-laag -->
+                                <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                                    <img
+                                        src="${firstSet.beforeSrc}"
+                                        alt="Voor behandeling – ${card.title}"
+                                        class="ba-before-img w-full h-full object-cover object-top"
+                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                    <div class="ba-before-fallback hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
+                                        <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${firstSet.beforeSrc}</span>
+                                        <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${firstSet.beforeTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${firstSet.beforeSrc}</span> in dezelfde map</p>
+                                    </div>
+                                </div>
+
+                                <!-- Verticale scheidingslijn -->
+                                <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
+
+                                <!-- Labels Voor & Na -->
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
+
+                                <!-- Schuifbalk -->
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    aria-label="Vergelijk Voor en Na voor ${card.title}"
+                                    oninput="updateComparisonCard(this)"
+                                    class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
+                                />
+                            </div>
+
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">${card.categoryLabel}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
+                                        <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
+                                        <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-espresso">${card.title}</h4>
+                                <p class="text-xs text-muted mt-1">${card.caption}</p>
+
+                                <!-- Klikbaar lijstje per Voor & Na kaart -->
+                                <div class="mt-4 pt-3.5 border-t border-blushdeep">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] font-heading uppercase tracking-wider font-semibold text-espresso/80">Kies een fotopauze / set</span>
+                                        <button type="button" onclick="nextCardSet(${cIdx}, true)" class="text-[11px] font-heading font-semibold text-golddark hover:underline cursor-pointer">
+                                            Volgende foto →
+                                        </button>
+                                    </div>
+                                    <ul class="grid grid-cols-2 gap-1.5">${listItemsHtml}</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectCardSet(cardIndex, setIndex, manualClick = false) {
+            const cardConfig = BA_CARD_SETS[cardIndex];
+            const cardEl = document.querySelector(`.portfolio-card[data-card-index="${cardIndex}"]`);
+            if (!cardConfig || !cardEl) return;
+
+            const safeIdx = ((setIndex % cardConfig.sets.length) + cardConfig.sets.length) % cardConfig.sets.length;
+            const chosenSet = cardConfig.sets[safeIdx];
+            cardEl.dataset.activeSet = String(safeIdx);
+
+            const beforeImg = cardEl.querySelector('.ba-before-img');
+            const afterImg = cardEl.querySelector('.ba-after-img');
+            const beforeFallback = cardEl.querySelector('.ba-before-fallback');
+            const afterFallback = cardEl.querySelector('.ba-after-fallback');
+
+            if (beforeImg) {
+                beforeImg.classList.remove('hidden');
+                if (beforeFallback) beforeFallback.classList.add('hidden');
+                beforeImg.src = chosenSet.beforeSrc;
+            }
+            if (afterImg) {
+                afterImg.classList.remove('hidden');
+                if (afterFallback) afterFallback.classList.add('hidden');
+                afterImg.src = chosenSet.afterSrc;
+            }
+
+            const beforeFileEl = cardEl.querySelector('.ba-before-file');
+            const beforeFileTxtEl = cardEl.querySelector('.ba-before-file-txt');
+            const beforeTitleEl = cardEl.querySelector('.ba-before-title');
+            const afterFileEl = cardEl.querySelector('.ba-after-file');
+            const afterFileTxtEl = cardEl.querySelector('.ba-after-file-txt');
+            const afterTitleEl = cardEl.querySelector('.ba-after-title');
+
+            if (beforeFileEl) beforeFileEl.textContent = chosenSet.beforeSrc;
+            if (beforeFileTxtEl) beforeFileTxtEl.textContent = chosenSet.beforeSrc;
+            if (beforeTitleEl) beforeTitleEl.textContent = chosenSet.beforeTitle;
+            if (afterFileEl) afterFileEl.textContent = chosenSet.afterSrc;
+            if (afterFileTxtEl) afterFileTxtEl.textContent = chosenSet.afterSrc;
+            if (afterTitleEl) afterTitleEl.textContent = chosenSet.afterTitle;
+
+            cardEl.querySelectorAll('.ba-set-item').forEach((btn, idx) => {
+                const active = idx === safeIdx;
+                btn.className = `ba-set-item w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                    active
+                        ? 'bg-blushsoft border border-gold/55 text-espresso font-semibold'
+                        : 'bg-ivory hover:bg-blushsoft/60 border border-blushdeep text-muted'
+                }`;
+                const badge = btn.querySelector('span:last-child');
+                if (badge) badge.textContent = active ? 'Actief' : 'Bekijk';
+            });
+
+            if (manualClick && autoCycleEnabled) {
+                setAutoCycleState(false, 'Automatisch wisselen gepauzeerd omdat je een foto hebt gekozen');
+            }
+        }
+
+        function nextCardSet(cardIndex, manualClick = false) {
+            const cardEl = document.querySelector(`.portfolio-card[data-card-index="${cardIndex}"]`);
+            const current = Number(cardEl?.dataset.activeSet || 0);
+            selectCardSet(cardIndex, current + 1, manualClick);
+        }
+
+        function setAutoCycleState(enabled, customMessage = '') {
+            autoCycleEnabled = enabled;
+            const btn = document.getElementById('toggle-auto-cycle-btn');
+            const status = document.getElementById('auto-cycle-status');
+
+            if (autoCycleTimer) {
+                clearInterval(autoCycleTimer);
+                autoCycleTimer = null;
+            }
+
+            if (enabled) {
+                if (btn) btn.textContent = 'Pauzeer auto-wissel';
+                if (status) status.textContent = customMessage || 'Automatische wissel actief (wisselt elke 5 seconden; pauzeert bij klikken)';
+                autoCycleTimer = setInterval(() => {
+                    BA_CARD_SETS.forEach((_, idx) => {
+                        nextCardSet(idx, false);
+                    });
+                }, 5000);
+            } else {
+                if (btn) btn.textContent = 'Start auto-wissel';
+                if (status) status.textContent = customMessage || 'Automatische wissel gepauzeerd — klik op een foto of set om verder te bladeren';
+            }
+        }
+
+        function toggleAutoCycle() {
+            setAutoCycleState(!autoCycleEnabled);
+        }
+
+        renderBaGallery();
+        setAutoCycleState(true);
+</script>
 </body>
 </html>
