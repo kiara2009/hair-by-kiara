@@ -1239,21 +1239,18 @@
         }
     </script>
 <script>
-        // Sets per Voor & Na kaart: elke kaart heeft een klikbaar lijstje met sets (bijv. 1, 2, 3, 4)
-        // en wisselt automatisch tussen de sets en/of voor- en na-weergave.
-        const BA_CARD_SETS = [
+        // Elke kaart heeft zijn eigen vaste Voor & Na kapsel (1 vrouw / 1 look per vak)
+        const BA_CARDS = [
             {
                 id: 'kleuring',
                 category: 'kleuring',
                 categoryLabel: 'Kleuring & Highlights',
                 title: 'Zachte Highlights & Natuurlijke Glans',
                 caption: 'Naadloze overgang en frisse glans met verzorgende nabehandeling.',
-                sets: [
-                    { label: '1 · Highlights', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Uitgroei & Doffe Lengtes', afterTitle: 'Stralende Kleur & Glans' },
-                    { label: '2 · Balayage', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Zonder Diepte of Glans', afterTitle: 'Zachte Dimensionale Look' },
-                    { label: '3 · Toner & Glans', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Warme / Ongelijkmatige Tint', afterTitle: 'Frisse, Egale Ondertoon' },
-                    { label: '4 · Salonresultaat', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Voor Behandeling', afterTitle: 'Na Behandeling' }
-                ]
+                beforeSrc: 'voor-1.jpg',
+                afterSrc: 'na-1.jpg',
+                beforeTitle: 'Uitgroei & Doffe Lengtes',
+                afterTitle: 'Stralende Kleur & Glans'
             },
             {
                 id: 'styling',
@@ -1261,12 +1258,10 @@
                 categoryLabel: 'Styling & Bruid',
                 title: 'Elegante Bruidslook & Waves',
                 caption: 'Langdurige hold en zachte slag afgestemd op outfit en gelegenheid.',
-                sets: [
-                    { label: '1 · Waves', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Ongestyled Haar Vooraf', afterTitle: 'Verzorgde Bruids- & Feeststyling' },
-                    { label: '2 · Soft Glam', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Natuurlijk Los Haar', afterTitle: 'Luchtige Krullen & Glans' },
-                    { label: '3 · Opsteek / Bruid', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Basis Voorbereiding', afterTitle: 'Verfijnde Bruidsafwerking' },
-                    { label: '4 · Föhnstyling', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Zonder Volume', afterTitle: 'Veerkrachtige Salonföhn' }
-                ]
+                beforeSrc: 'voor-2.jpg',
+                afterSrc: 'na-2.jpg',
+                beforeTitle: 'Ongestyled Haar Vooraf',
+                afterTitle: 'Verzorgde Bruids- & Feeststyling'
             },
             {
                 id: 'extensions',
@@ -1274,12 +1269,10 @@
                 categoryLabel: 'Extensions & Verzorging',
                 title: 'Onzichtbare Extensions op Maat',
                 caption: 'Natuurlijke integratie in kleur en structuur voor meer volume of lengte.',
-                sets: [
-                    { label: '1 · Volume & Lengte', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Fijner of Korter Haar', afterTitle: 'Volheid & Extra Lengte' },
-                    { label: '2 · Kleurmatch', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Eigen Basiskleur', afterTitle: 'Naadloze Kleuroverloop' },
-                    { label: '3 · Valling', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Kortere Coupé', afterTitle: 'Weelderige Lengte' },
-                    { label: '4 · Afwerking', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Voor Plaatsing', afterTitle: 'Gestyled Eindresultaat' }
-                ]
+                beforeSrc: 'voor-3.jpg',
+                afterSrc: 'na-3.jpg',
+                beforeTitle: 'Fijner of Korter Haar',
+                afterTitle: 'Volheid & Extra Lengte'
             },
             {
                 id: 'verzorging',
@@ -1287,78 +1280,51 @@
                 categoryLabel: 'Extensions & Verzorging',
                 title: 'Diepe Verzorging & Herstelmasker',
                 caption: 'Meer souplesse, minder pluis en een gezonde uitstraling van aanzet tot punt.',
-                sets: [
-                    { label: '1 · Herstelmasker', beforeSrc: 'voor-4.jpg', afterSrc: 'na-4.jpg', beforeTitle: 'Droge Punten & Pluis', afterTitle: 'Soepel & Intensief Gevoed' },
-                    { label: '2 · Glanskuur', beforeSrc: 'voor-1.jpg', afterSrc: 'na-1.jpg', beforeTitle: 'Vermoeide Haarvezel', afterTitle: 'Spiegelglans & Zachtheid' },
-                    { label: '3 · Hydratatie', beforeSrc: 'voor-2.jpg', afterSrc: 'na-2.jpg', beforeTitle: 'Stugge Lengtes', afterTitle: 'Soepel Vallend Haar' },
-                    { label: '4 · Salonfinish', beforeSrc: 'voor-3.jpg', afterSrc: 'na-3.jpg', beforeTitle: 'Voor Verzorging', afterTitle: 'Gezonde Uitstraling' }
-                ]
+                beforeSrc: 'voor-4.jpg',
+                afterSrc: 'na-4.jpg',
+                beforeTitle: 'Droge Punten & Pluis',
+                afterTitle: 'Soepel & Intensief Gevoed'
             }
         ];
-
-        let autoCycleEnabled = true;
-        let autoCycleTimer = null;
 
         function renderBaGallery() {
             const container = document.getElementById('ba-gallery-grid');
             if (!container) return;
 
-            container.innerHTML = BA_CARD_SETS.map((card, cIdx) => {
-                const firstSet = card.sets[0];
-                const listItemsHtml = card.sets.map((s, sIdx) => {
-                    const isFirst = sIdx === 0;
-                    return `
-                        <li>
-                            <button
-                                type="button"
-                                data-set-index="${sIdx}"
-                                onclick="selectCardSet(${cIdx}, ${sIdx}, true)"
-                                class="ba-set-item w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
-                                    isFirst
-                                        ? 'bg-blushsoft border border-gold/55 text-espresso font-semibold'
-                                        : 'bg-ivory hover:bg-blushsoft/60 border border-blushdeep text-muted'
-                                }"
-                            >
-                                <span class="truncate">${s.label}</span>
-                                <span class="text-[10px] font-heading uppercase tracking-wider text-golddark shrink-0">${isFirst ? 'Actief' : 'Bekijk'}</span>
-                            </button>
-                        </li>
-                    `;
-                }).join('');
-
+            container.innerHTML = BA_CARDS.map((card, cIdx) => {
                 return `
-                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}" data-active-set="0">
+                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}">
                         <div>
                             <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
                                 <!-- NA-laag -->
                                 <div class="absolute inset-0">
                                     <img
-                                        src="${firstSet.afterSrc}"
+                                        src="${card.afterSrc}"
                                         alt="Na behandeling – ${card.title}"
                                         class="ba-after-img w-full h-full object-cover object-top"
                                         onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                                     />
                                     <div class="ba-after-fallback hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
                                         <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                        <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${firstSet.afterSrc}</span>
-                                        <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${firstSet.afterTitle}</p>
-                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-after-file-txt font-semibold">${firstSet.afterSrc}</span> in dezelfde map</p>
+                                        <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${card.afterSrc}</span>
+                                        <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${card.afterTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-after-file-txt font-semibold">${card.afterSrc}</span> in dezelfde map</p>
                                     </div>
                                 </div>
 
                                 <!-- VOOR-laag -->
                                 <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
                                     <img
-                                        src="${firstSet.beforeSrc}"
+                                        src="${card.beforeSrc}"
                                         alt="Voor behandeling – ${card.title}"
                                         class="ba-before-img w-full h-full object-cover object-top"
                                         onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                                     />
                                     <div class="ba-before-fallback hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
                                         <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                        <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${firstSet.beforeSrc}</span>
-                                        <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${firstSet.beforeTitle}</p>
-                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${firstSet.beforeSrc}</span> in dezelfde map</p>
+                                        <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${card.beforeSrc}</span>
+                                        <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${card.beforeSrc}</span> in dezelfde map</p>
                                     </div>
                                 </div>
 
@@ -1392,8 +1358,6 @@
                                 </div>
                                 <h4 class="font-serif text-xl font-bold text-espresso">${card.title}</h4>
                                 <p class="text-xs text-muted mt-1">${card.caption}</p>
-
-
                             </div>
                         </div>
                     </div>
@@ -1401,97 +1365,8 @@
             }).join('');
         }
 
-        function selectCardSet(cardIndex, setIndex, manualClick = false) {
-            const cardConfig = BA_CARD_SETS[cardIndex];
-            const cardEl = document.querySelector(`.portfolio-card[data-card-index="${cardIndex}"]`);
-            if (!cardConfig || !cardEl) return;
-
-            const safeIdx = ((setIndex % cardConfig.sets.length) + cardConfig.sets.length) % cardConfig.sets.length;
-            const chosenSet = cardConfig.sets[safeIdx];
-            cardEl.dataset.activeSet = String(safeIdx);
-
-            const beforeImg = cardEl.querySelector('.ba-before-img');
-            const afterImg = cardEl.querySelector('.ba-after-img');
-            const beforeFallback = cardEl.querySelector('.ba-before-fallback');
-            const afterFallback = cardEl.querySelector('.ba-after-fallback');
-
-            if (beforeImg) {
-                beforeImg.classList.remove('hidden');
-                if (beforeFallback) beforeFallback.classList.add('hidden');
-                beforeImg.src = chosenSet.beforeSrc;
-            }
-            if (afterImg) {
-                afterImg.classList.remove('hidden');
-                if (afterFallback) afterFallback.classList.add('hidden');
-                afterImg.src = chosenSet.afterSrc;
-            }
-
-            const beforeFileEl = cardEl.querySelector('.ba-before-file');
-            const beforeFileTxtEl = cardEl.querySelector('.ba-before-file-txt');
-            const beforeTitleEl = cardEl.querySelector('.ba-before-title');
-            const afterFileEl = cardEl.querySelector('.ba-after-file');
-            const afterFileTxtEl = cardEl.querySelector('.ba-after-file-txt');
-            const afterTitleEl = cardEl.querySelector('.ba-after-title');
-
-            if (beforeFileEl) beforeFileEl.textContent = chosenSet.beforeSrc;
-            if (beforeFileTxtEl) beforeFileTxtEl.textContent = chosenSet.beforeSrc;
-            if (beforeTitleEl) beforeTitleEl.textContent = chosenSet.beforeTitle;
-            if (afterFileEl) afterFileEl.textContent = chosenSet.afterSrc;
-            if (afterFileTxtEl) afterFileTxtEl.textContent = chosenSet.afterSrc;
-            if (afterTitleEl) afterTitleEl.textContent = chosenSet.afterTitle;
-
-            cardEl.querySelectorAll('.ba-set-item').forEach((btn, idx) => {
-                const active = idx === safeIdx;
-                btn.className = `ba-set-item w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
-                    active
-                        ? 'bg-blushsoft border border-gold/55 text-espresso font-semibold'
-                        : 'bg-ivory hover:bg-blushsoft/60 border border-blushdeep text-muted'
-                }`;
-                const badge = btn.querySelector('span:last-child');
-                if (badge) badge.textContent = active ? 'Actief' : 'Bekijk';
-            });
-
-            if (manualClick && autoCycleEnabled) {
-                setAutoCycleState(false, 'Automatisch wisselen gepauzeerd omdat je een foto hebt gekozen');
-            }
-        }
-
-        function nextCardSet(cardIndex, manualClick = false) {
-            const cardEl = document.querySelector(`.portfolio-card[data-card-index="${cardIndex}"]`);
-            const current = Number(cardEl?.dataset.activeSet || 0);
-            selectCardSet(cardIndex, current + 1, manualClick);
-        }
-
-        function setAutoCycleState(enabled, customMessage = '') {
-            autoCycleEnabled = enabled;
-            const btn = document.getElementById('toggle-auto-cycle-btn');
-            const status = document.getElementById('auto-cycle-status');
-
-            if (autoCycleTimer) {
-                clearInterval(autoCycleTimer);
-                autoCycleTimer = null;
-            }
-
-            if (enabled) {
-                if (btn) btn.textContent = 'Pauzeer auto-wissel';
-                if (status) status.textContent = customMessage || 'Automatische wissel actief (wisselt elke 5 seconden; pauzeert bij klikken)';
-                autoCycleTimer = setInterval(() => {
-                    BA_CARD_SETS.forEach((_, idx) => {
-                        nextCardSet(idx, false);
-                    });
-                }, 5000);
-            } else {
-                if (btn) btn.textContent = 'Start auto-wissel';
-                if (status) status.textContent = customMessage || 'Automatische wissel gepauzeerd — klik op een foto of set om verder te bladeren';
-            }
-        }
-
-        function toggleAutoCycle() {
-            setAutoCycleState(!autoCycleEnabled);
-        }
-
         renderBaGallery();
-        setAutoCycleState(true);
+
 </script>
 </body>
 </html>
