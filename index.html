@@ -539,7 +539,7 @@
                                 Transformaties &amp; Impressies <span class="text-gold italic">(@hairbykiarax)</span>
                             </h3>
                             <p class="text-xs sm:text-sm text-muted mt-1.5">
-                                Schuif met de balk over elke foto of tik op <strong>Voor</strong> / <strong>Na</strong> om het verschil te bekijken.
+                                Bekijk het verschil met één klik op <strong>Voor</strong> of <strong>Na</strong> — de foto wisselt ook rustig automatisch.
                             </p>
                         </div>
                         <a href="https://www.instagram.com/hairbykiarax?gwpx=and5bWd2bG94b2d3" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition self-start md:self-auto">
@@ -1088,32 +1088,45 @@
             });
         })();
 
-        // Voor & Na schuifbalk en presets bijwerken
-        function applyComparisonPosition(cardEl, pct) {
+        // Voor & Na weergave wisselen (zonder schuifbalk of 50/50)
+        function setCardState(cardEl, state, isManual = false) {
             if (!cardEl) return;
-            const clamped = Math.max(0, Math.min(100, Number(pct)));
+            if (isManual) {
+                cardEl.dataset.manualLock = 'true';
+            }
+            cardEl.dataset.viewState = state;
             const beforeLayer = cardEl.querySelector('.ba-before-layer');
-            const divider = cardEl.querySelector('.ba-divider');
-            const slider = cardEl.querySelector('.ba-slider');
+            const btnVoor = cardEl.querySelector('.btn-state-voor');
+            const btnNa = cardEl.querySelector('.btn-state-na');
+
             if (beforeLayer) {
-                beforeLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+                if (state === 'voor') {
+                    beforeLayer.classList.remove('opacity-0');
+                    beforeLayer.classList.add('opacity-100');
+                } else {
+                    beforeLayer.classList.remove('opacity-100');
+                    beforeLayer.classList.add('opacity-0');
+                }
             }
-            if (divider) {
-                divider.style.left = `${clamped}%`;
-            }
-            if (slider && Number(slider.value) !== clamped) {
-                slider.value = String(clamped);
+
+            if (btnVoor && btnNa) {
+                if (state === 'voor') {
+                    btnVoor.classList.remove('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                    btnVoor.classList.add('bg-espresso', 'text-white');
+                    btnNa.classList.remove('bg-gold', 'text-white');
+                    btnNa.classList.add('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                } else {
+                    btnNa.classList.remove('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                    btnNa.classList.add('bg-gold', 'text-white');
+                    btnVoor.classList.remove('bg-espresso', 'text-white');
+                    btnVoor.classList.add('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                }
             }
         }
 
-        function updateComparisonCard(sliderEl) {
-            const card = sliderEl.closest('.portfolio-card');
-            applyComparisonPosition(card, sliderEl.value);
-        }
-
-        function setComparisonPreset(btnEl, pct) {
+        function toggleCardState(btnEl, state) {
             const card = btnEl.closest('.portfolio-card');
-            applyComparisonPosition(card, pct);
+            setCardState(card, state, true);
         }
 
         // Uitklapbaar zijmenu rechts openen/sluiten
@@ -1293,18 +1306,25 @@
 
             container.innerHTML = BA_CARDS.map((card, cIdx) => {
                 return `
-                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}">
+                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="na" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
                         <div>
-                            <div class="relative aspect-[1/1] sm:aspect-[4/4] w-full overflow-hidden select-none bg-blushsoft">
-                                <!-- NA-laag -->
+                            <div class="relative aspect-[4/3] w-full overflow-hidden select-none bg-blushsoft">
+                                <!-- NA-laag (zachte wazige achtergrond + haarscherpe volledige afbeelding) -->
                                 <div class="absolute inset-0">
                                     <img
                                         src="${card.afterSrc}"
-                                        alt="Na behandeling – ${card.title}"
-                                        class="ba-after-img w-full h-full object-cover object-top"
-                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                        alt=""
+                                        aria-hidden="true"
+                                        class="ba-after-backdrop absolute inset-0 w-full h-full object-cover object-top scale-110 blur-xl opacity-45 pointer-events-none"
+                                        onerror="this.classList.add('hidden');"
                                     />
-                                    <div class="ba-after-fallback hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
+                                    <img
+                                        src="${card.afterSrc}"
+                                        alt="Na behandeling – ${card.title}"
+                                        class="ba-after-img relative z-[1] w-full h-full object-contain"
+                                        onerror="this.classList.add('hidden'); const bd = this.previousElementSibling; if(bd) bd.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                    <div class="ba-after-fallback hidden relative z-[1] w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
                                         <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
                                         <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${card.afterSrc}</span>
                                         <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${card.afterTitle}</p>
@@ -1312,48 +1332,36 @@
                                     </div>
                                 </div>
 
-                                <!-- VOOR-laag -->
-                                <div class="ba-before-layer absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                                <!-- VOOR-laag (vloeiende fade tussen Voor en Na zonder lijn of schuifknop) -->
+                                <div class="ba-before-layer absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-700 ease-in-out pointer-events-none">
+                                    <img
+                                        src="${card.beforeSrc}"
+                                        alt=""
+                                        aria-hidden="true"
+                                        class="ba-before-backdrop absolute inset-0 w-full h-full object-cover object-top scale-110 blur-xl opacity-45 pointer-events-none"
+                                        onerror="this.classList.add('hidden');"
+                                    />
                                     <img
                                         src="${card.beforeSrc}"
                                         alt="Voor behandeling – ${card.title}"
-                                        class="ba-before-img w-full h-full object-cover object-top"
-                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                        class="ba-before-img relative z-[1] w-full h-full object-contain"
+                                        onerror="this.classList.add('hidden'); const bd = this.previousElementSibling; if(bd) bd.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                                     />
-                                    <div class="ba-before-fallback hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
+                                    <div class="ba-before-fallback hidden relative z-[1] w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
                                         <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
                                         <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${card.beforeSrc}</span>
                                         <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
                                         <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${card.beforeSrc}</span> in dezelfde map</p>
                                     </div>
                                 </div>
-
-                                <!-- Verticale scheidingslijn -->
-                                <div class="ba-divider absolute top-0 bottom-0 w-0.5 bg-ivory shadow-md pointer-events-none" style="left: 50%;"></div>
-
-                                <!-- Labels Voor & Na -->
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/80 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Voor</span>
-                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold/90 text-white font-heading text-[10px] font-semibold uppercase tracking-wider pointer-events-none">Na</span>
-
-                                <!-- Schuifbalk -->
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="100"
-                                    value="50"
-                                    aria-label="Vergelijk Voor en Na voor ${card.title}"
-                                    oninput="updateComparisonCard(this)"
-                                    class="ba-slider absolute inset-0 w-full h-full opacity-90 z-10"
-                                />
                             </div>
 
                             <div class="p-5">
-                                <div class="flex items-center justify-between gap-2 mb-1">
+                                <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">${card.categoryLabel}</span>
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="setComparisonPreset(this, 100)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Voor</button>
-                                        <button type="button" onclick="setComparisonPreset(this, 50)" class="px-2.5 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/35 text-[10px] font-heading font-semibold text-espresso cursor-pointer">50/50</button>
-                                        <button type="button" onclick="setComparisonPreset(this, 0)" class="px-2.5 py-1 rounded-full bg-blushsoft hover:bg-gold hover:text-white border border-gold/40 text-[10px] font-heading font-semibold text-espresso cursor-pointer">Na</button>
+                                        <button type="button" onclick="toggleCardState(this, 'voor')" class="btn-state-voor px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/40 text-[11px] font-heading font-semibold text-espresso transition cursor-pointer">Voor</button>
+                                        <button type="button" onclick="toggleCardState(this, 'na')" class="btn-state-na px-3 py-1 rounded-full bg-gold text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Na</button>
                                     </div>
                                 </div>
                                 <h4 class="font-serif text-xl font-bold text-espresso">${card.title}</h4>
@@ -1366,6 +1374,17 @@
         }
 
         renderBaGallery();
+
+        // Rustige automatische wissel tussen Voor en Na (stopt zodra een bezoeker zelf op Voor/Na klikt of met de muis op de kaart staat)
+        setInterval(() => {
+            document.querySelectorAll('.portfolio-card').forEach(card => {
+                if (card.classList.contains('hidden')) return;
+                if (card.dataset.manualLock === 'true') return;
+                if (card.dataset.hovered === 'true') return;
+                const nextState = card.dataset.viewState === 'voor' ? 'na' : 'voor';
+                setCardState(card, nextState, false);
+            });
+        }, 3800);
 
 </script>
 </body>
