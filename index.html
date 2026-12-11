@@ -567,29 +567,9 @@
                     <!-- 4 Voor & Na Vergelijkingskaarten met automatische wissel en klikbaar lijstje per kaart -->
                     <div id="ba-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
 
-                    <!-- Auto-wissel bediening & status -->
-                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted bg-blushbg/90 px-4 py-3 rounded-2xl border border-gold/30">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-                            <span id="auto-cycle-status">Automatische wissel actief (wisselt elke 5 seconden; pauzeert bij klikken)</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="toggle-auto-cycle-btn" onclick="toggleAutoCycle()" class="px-3 py-1 rounded-full bg-blushsoft hover:bg-blushdeep border border-gold/40 font-heading text-[11px] font-semibold text-espresso cursor-pointer">
-                                Pauzeer auto-wissel
-                            </button>
-                        </div>
-                    </div>
 
-                    <!-- Tip-blok voor lokale Voor & Na foto's -->
-                    <div class="mt-7 p-4 sm:p-5 rounded-2xl bg-blushsoft/75 border border-gold/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
-                        <p class="leading-relaxed">
-                            <strong class="text-espresso">Tip voor eigen Voor &amp; Na foto's:</strong> Zet jouw foto's in dezelfde map als <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">voor-1.jpg</code> / <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">na-1.jpg</code> t/m <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">voor-4.jpg</code> / <code class="px-1.5 py-0.5 rounded bg-ivory border border-gold/30 text-golddark font-mono">na-4.jpg</code> — de schuifbalk werkt dan direct op echte foto's.
-                        </p>
-                        <a href="https://www.instagram.com/hairbykiarax?gwpx=and5bWd2bG94b2d3" target="_blank" rel="noopener" class="shrink-0 font-semibold text-golddark hover:underline">
-                            Bekijk @hairbykiarax →
-                        </a>
+
                     </div>
-                </div>
 
             </div>
         </section>
@@ -1413,16 +1393,7 @@
                                 <h4 class="font-serif text-xl font-bold text-espresso">${card.title}</h4>
                                 <p class="text-xs text-muted mt-1">${card.caption}</p>
 
-                                <!-- Klikbaar lijstje per Voor & Na kaart -->
-                                <div class="mt-4 pt-3.5 border-t border-blushdeep">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <span class="text-[10px] font-heading uppercase tracking-wider font-semibold text-espresso/80">Kies een fotopauze / set</span>
-                                        <button type="button" onclick="nextCardSet(${cIdx}, true)" class="text-[11px] font-heading font-semibold text-golddark hover:underline cursor-pointer">
-                                            Volgende foto →
-                                        </button>
-                                    </div>
-                                    <ul class="grid grid-cols-2 gap-1.5">${listItemsHtml}</ul>
-                                </div>
+
                             </div>
                         </div>
                     </div>
