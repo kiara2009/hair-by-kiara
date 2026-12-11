@@ -1306,52 +1306,39 @@
 
             container.innerHTML = BA_CARDS.map((card, cIdx) => {
                 return `
-                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="na" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
+                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/40 bg-blushbg flex flex-col justify-between shadow-2xs" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="voor" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
                         <div>
-                            <div class="relative aspect-[4/3] w-full overflow-hidden select-none bg-blushsoft">
-                                <!-- NA-laag (zachte wazige achtergrond + haarscherpe volledige afbeelding) -->
-                                <div class="absolute inset-0">
-                                    <img
-                                        src="${card.afterSrc}"
-                                        alt=""
-                                        aria-hidden="true"
-                                        class="ba-after-backdrop absolute inset-0 w-full h-full object-cover object-top scale-110 blur-xl opacity-45 pointer-events-none"
-                                        onerror="this.classList.add('hidden');"
-                                    />
+                            <!-- V3-kwaliteit (geen zoom, volledige foto zichtbaar) met een netjes aansluitend roze kader -->
+                            <div class="h-64 sm:h-72 w-full bg-blushbg px-4 pt-4 pb-2 flex items-center justify-center select-none">
+                                <div class="relative h-full w-fit max-w-full rounded-2xl bg-blushsoft border border-gold/35 overflow-hidden flex items-center justify-center shadow-2xs">
+                                    <!-- NA-laag -->
                                     <img
                                         src="${card.afterSrc}"
                                         alt="Na behandeling – ${card.title}"
-                                        class="ba-after-img relative z-[1] w-full h-full object-contain"
-                                        onerror="this.classList.add('hidden'); const bd = this.previousElementSibling; if(bd) bd.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                        class="ba-after-img h-full w-auto max-w-full object-contain block"
+                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                                     />
-                                    <div class="ba-after-fallback hidden relative z-[1] w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
+                                    <div class="ba-after-fallback hidden h-full w-64 bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-5 flex flex-col items-center justify-center text-center">
                                         <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
                                         <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${card.afterSrc}</span>
                                         <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${card.afterTitle}</p>
                                         <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-after-file-txt font-semibold">${card.afterSrc}</span> in dezelfde map</p>
                                     </div>
-                                </div>
 
-                                <!-- VOOR-laag (vloeiende fade tussen Voor en Na zonder lijn of schuifknop) -->
-                                <div class="ba-before-layer absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-700 ease-in-out pointer-events-none">
-                                    <img
-                                        src="${card.beforeSrc}"
-                                        alt=""
-                                        aria-hidden="true"
-                                        class="ba-before-backdrop absolute inset-0 w-full h-full object-cover object-top scale-110 blur-xl opacity-45 pointer-events-none"
-                                        onerror="this.classList.add('hidden');"
-                                    />
-                                    <img
-                                        src="${card.beforeSrc}"
-                                        alt="Voor behandeling – ${card.title}"
-                                        class="ba-before-img relative z-[1] w-full h-full object-contain"
-                                        onerror="this.classList.add('hidden'); const bd = this.previousElementSibling; if(bd) bd.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
-                                    />
-                                    <div class="ba-before-fallback hidden relative z-[1] w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                        <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                        <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${card.beforeSrc}</span>
-                                        <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
-                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${card.beforeSrc}</span> in dezelfde map</p>
+                                    <!-- VOOR-laag (langzaam en vloeiend overvloeien tussen Voor en Na) -->
+                                    <div class="ba-before-layer absolute inset-0 bg-blushsoft flex items-center justify-center overflow-hidden opacity-100 transition-opacity duration-[1800ms] ease-in-out pointer-events-none">
+                                        <img
+                                            src="${card.beforeSrc}"
+                                            alt="Voor behandeling – ${card.title}"
+                                            class="ba-before-img h-full w-auto max-w-full object-contain block"
+                                            onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                        />
+                                        <div class="ba-before-fallback hidden h-full w-64 bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-5 flex flex-col items-center justify-center text-center">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
+                                            <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${card.beforeSrc}</span>
+                                            <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
+                                            <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${card.beforeSrc}</span> in dezelfde map</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1360,8 +1347,8 @@
                                 <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">${card.categoryLabel}</span>
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="toggleCardState(this, 'voor')" class="btn-state-voor px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft border border-gold/40 text-[11px] font-heading font-semibold text-espresso transition cursor-pointer">Voor</button>
-                                        <button type="button" onclick="toggleCardState(this, 'na')" class="btn-state-na px-3 py-1 rounded-full bg-gold text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Na</button>
+                                        <button type="button" onclick="toggleCardState(this, 'voor')" class="btn-state-voor px-3 py-1 rounded-full bg-espresso text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Voor</button>
+                                        <button type="button" onclick="toggleCardState(this, 'na')" class="btn-state-na px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft text-espresso border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Na</button>
                                     </div>
                                 </div>
                                 <h4 class="font-serif text-xl font-bold text-espresso">${card.title}</h4>
@@ -1375,7 +1362,7 @@
 
         renderBaGallery();
 
-        // Rustige automatische wissel tussen Voor en Na (stopt zodra een bezoeker zelf op Voor/Na klikt of met de muis op de kaart staat)
+        // Langzaam en rustig overvloeien van Voor naar Na (pauzeert wanneer een bezoeker zelf klikt of eroverheen zweeft)
         setInterval(() => {
             document.querySelectorAll('.portfolio-card').forEach(card => {
                 if (card.classList.contains('hidden')) return;
@@ -1384,7 +1371,7 @@
                 const nextState = card.dataset.viewState === 'voor' ? 'na' : 'voor';
                 setCardState(card, nextState, false);
             });
-        }, 3800);
+        }, 4200);
 
 </script>
 </body>
