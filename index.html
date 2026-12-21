@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hair by Kiara | Kapsalon Rijen – Bruidskapsels, Kleuren, Hairextensions &amp; Styling</title>
-    <meta name="description" content="Welkom bij Hair by Kiara aan de Zaaren 100 in Rijen. Specialisten in bruidskapsels, epileren, haarbehandelingen, hairextensions, knippen en kleuren met persoonlijke aandacht." />
+    <title>Hair by Kiara | Kapsalon Rijen – Knippen, Kleuren &amp; Verzorging</title>
+    <meta name="description" content="Welkom bij Hair by Kiara aan de Zaaren 100 in Rijen. Salon in Rijen gericht op knippen, kleuren, highlights en verzorgende haarbehandelingen met persoonlijke aandacht." />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -95,10 +95,11 @@
         </svg>
     </template>
 
-    <!-- Uitklapbaar Zijmenu Rechts -->
+    <!-- Uitklapbaar Zijmenu Rechts (Salon Gegevens, Openingstijden & QR-code) -->
     <div id="side-drawer-overlay" class="fixed inset-0 bg-espresso/40 z-50 hidden transition-opacity duration-300" onclick="toggleSideDrawer()"></div>
     <aside id="side-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-ivory shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto border-l border-gold/40 p-6 sm:p-8 flex flex-col justify-between">
         <div>
+            <!-- Header Zijmenu met strak rond logo -->
             <div class="flex items-center justify-between gap-3 pb-6 border-b border-blushdeep">
                 <a href="#home" onclick="toggleSideDrawer()" class="flex items-center gap-3 min-w-0">
                     <div class="w-14 h-14 rounded-full shrink-0 overflow-hidden border-2 border-gold bg-blushsoft logo-glow relative">
@@ -122,6 +123,7 @@
                 </button>
             </div>
 
+            <!-- Salon Gegevens -->
             <div class="mt-6 space-y-3 text-sm text-muted">
                 <h4 class="font-serif text-xl font-semibold text-espresso">Salon Gegevens</h4>
                 <p class="flex items-start gap-3">
@@ -145,6 +147,7 @@
                 </div>
             </div>
 
+            <!-- Aanpasbare Openingstijden -->
             <div class="mt-7 pt-6 border-t border-blushdeep">
                 <div class="flex items-baseline justify-between mb-3">
                     <h4 class="font-serif text-xl font-semibold text-espresso">Openingstijden</h4>
@@ -153,6 +156,7 @@
                 <ul id="drawer-opening-hours" class="space-y-1.5 text-sm"></ul>
             </div>
 
+            <!-- Scannbare Inline SVG QR-code in Zijmenu -->
             <div class="mt-7 pt-6 border-t border-blushdeep">
                 <h5 class="font-heading text-xs uppercase tracking-widest text-espresso font-bold mb-3">Instagram QR-code</h5>
                 <div class="p-3.5 rounded-2xl bg-blushbg border border-gold/40 flex items-center gap-3.5">
@@ -177,6 +181,8 @@
     <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 gap-3">
+                
+                <!-- Rond Logo Links in Navigatiebalk -->
                 <div class="flex-shrink-0 flex items-center min-w-0">
                     <a href="#home" class="flex items-center gap-3 group min-w-0">
                         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shrink-0 overflow-hidden border-2 border-gold bg-blushsoft logo-glow group-hover:scale-105 transition-transform">
@@ -199,32 +205,40 @@
                     </a>
                 </div>
 
+                <!-- Desktop Menu -->
                 <nav class="hidden lg:flex items-center space-x-7">
                     <a href="#home" class="text-sm font-medium text-espresso hover:text-gold transition">Home</a>
+                    
+                    <!-- Dropdown Behandelingen -->
                     <div class="relative group py-6">
                         <a href="#behandelingen" class="text-sm font-medium text-espresso hover:text-gold transition inline-flex items-center gap-1.5">
                             <span>Behandelingen</span>
                             <svg class="w-3.5 h-3.5 text-gold transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>
                         <div class="absolute left-0 top-full w-56 rounded-2xl bg-ivory shadow-xl border border-gold/40 py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0">
-                            <a href="#bruidskapsel" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Bruidskapsel</a>
-                            <a href="#epileren" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Epileren</a>
-                            <a href="#haarbehandelingen" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Haarbehandelingen</a>
-                            <a href="#hairextensions" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Hairextensions</a>
+                            <a href="#knippen-styling" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Knippen &amp; Styling</a>
+                            <a href="#kleuren-highlights" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Kleuren &amp; Highlights</a>
+                            <a href="#haarbehandelingen" class="block px-5 py-2.5 text-sm text-espresso hover:bg-blushsoft hover:text-gold transition">Haarverzorging</a>
                         </div>
                     </div>
+
                     <a href="#over-ons" class="text-sm font-medium text-espresso hover:text-gold transition">Over ons</a>
                     <a href="#nieuws" class="text-sm font-medium text-espresso hover:text-gold transition">Nieuws</a>
                     <a href="#contact" class="text-sm font-medium text-espresso hover:text-gold transition">Contact</a>
+
+                    <!-- Gouden CTA Knop -->
                     <a href="#afspraak-formulier" class="px-5 py-2.5 rounded-full gold-pill text-white font-heading text-xs font-semibold uppercase tracking-wider shadow-sm hover:shadow transition">
                         AFSPRAAK MAKEN
                     </a>
+
+                    <!-- Scheidingslijn & Zijmenu Knop -->
                     <div class="h-5 w-px bg-blushdeep"></div>
                     <button onclick="toggleSideDrawer()" aria-label="Open salongegevens en openingstijden" class="p-2.5 rounded-full hover:bg-blushsoft text-espresso hover:text-gold transition cursor-pointer">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h13M10 18h10" stroke-linecap="round"/></svg>
                     </button>
                 </nav>
 
+                <!-- Mobiele Actieknoppen -->
                 <div class="flex items-center gap-2 lg:hidden">
                     <a href="#afspraak-formulier" class="px-3.5 py-2 rounded-full gold-pill text-white font-heading text-[11px] font-semibold uppercase tracking-wider shadow-sm transition">
                         AFSPRAAK
@@ -233,26 +247,30 @@
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
                     </button>
                 </div>
+
             </div>
         </div>
 
+        <!-- Mobiel Hamburgermenu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-gold/25 px-4 pt-3 pb-6 space-y-2 shadow-lg">
             <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-blushsoft">Home</a>
+            
             <div>
                 <button onclick="toggleMobileSubmenu()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-blushsoft cursor-pointer">
                     <span>Behandelingen</span>
                     <svg id="mobile-submenu-icon" class="w-4 h-4 text-gold transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div id="mobile-submenu" class="hidden pl-5 pr-2 py-1 space-y-1 border-l-2 border-gold/40 ml-3 mt-1">
-                    <a href="#bruidskapsel" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Bruidskapsel</a>
-                    <a href="#epileren" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Epileren</a>
-                    <a href="#haarbehandelingen" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Haarbehandelingen</a>
-                    <a href="#hairextensions" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Hairextensions</a>
+                    <a href="#knippen-styling" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Knippen &amp; Styling</a>
+                    <a href="#kleuren-highlights" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Kleuren &amp; Highlights</a>
+                    <a href="#haarbehandelingen" onclick="toggleMobileMenu()" class="block py-2 text-sm text-muted hover:text-gold">Haarverzorging</a>
                 </div>
             </div>
+
             <a href="#over-ons" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-blushsoft">Over ons</a>
             <a href="#nieuws" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-blushsoft">Nieuws</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-blushsoft">Contact</a>
+            
             <div class="pt-3 flex flex-col gap-2">
                 <a href="#afspraak-formulier" onclick="toggleMobileMenu()" class="w-full py-3 rounded-full gold-pill text-white text-center font-heading text-xs font-semibold uppercase tracking-wider">
                     Afspraak maken
@@ -266,12 +284,15 @@
 
     <!-- Hoofdinhoud -->
     <main id="home">
-        <!-- 1. Welkomstsectie -->
+
+        <!-- 1. Rustige Welkomstsectie -->
         <section class="relative overflow-hidden bg-gradient-to-b from-blushsoft via-blushbg to-ivory border-b border-gold/30">
             <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blushdeep/45 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-goldlight/20 blur-3xl pointer-events-none"></div>
 
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center relative">
+                
+                <!-- Centraal Rond Logo met Champagnegouden Rand -->
                 <div class="flex justify-center mb-8">
                     <div class="p-1.5 rounded-full border-2 border-gold bg-ivory/90 logo-glow">
                         <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border border-goldlight/80 bg-blushsoft">
@@ -286,6 +307,7 @@
                     </div>
                 </div>
 
+                <!-- Verfijnde Gouden Decoratielijn -->
                 <div class="flex items-center justify-center gap-3 mb-4">
                     <span class="h-px w-12 gold-hairline"></span>
                     <span class="font-heading text-[11px] font-semibold uppercase tracking-[0.25em] text-golddark">Zaaren 100 • Rijen</span>
@@ -297,9 +319,10 @@
                 </h1>
 
                 <p class="mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed font-light">
-                    Persoonlijke aandacht, eerlijk advies en vakmanschap in styling, kleuring, extensions en bruidskapsels in <strong>Rijen</strong>. Ontspan in een warme, rustige salon waar jouw haar alle zorg krijgt die het verdient.
+                    Persoonlijke aandacht, eerlijk advies en vakmanschap in knippen, kleuren, highlights en verzorging in <strong>Rijen</strong>. Ontspan in een warme, rustige salon waar jouw haar alle zorg krijgt die het verdient.
                 </p>
 
+                <!-- Actieknoppen -->
                 <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                     <a href="#afspraak-formulier" class="w-full sm:w-auto px-8 py-4 rounded-full gold-pill text-white font-heading text-xs font-semibold uppercase tracking-wider shadow-md hover:shadow-lg transition">
                         Afspraak maken
@@ -309,6 +332,7 @@
                     </a>
                 </div>
 
+                <!-- Kernwaarden -->
                 <div class="mt-12 pt-7 border-t border-gold/25 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-muted">
                     <div class="flex items-center justify-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
@@ -316,7 +340,7 @@
                     </div>
                     <div class="flex items-center justify-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
-                        <span>Kleuring, styling &amp; bruidskapsels</span>
+                        <span>Knippen, kleuren &amp; highlights</span>
                     </div>
                     <div class="flex items-center justify-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
@@ -338,53 +362,57 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                    <div id="bruidskapsel" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    
+                    <!-- Kaart 1: Knippen & Styling -->
+                    <div id="knippen-styling" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-blushsoft border border-gold/40 flex items-center justify-center text-gold">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 17 2-11 5 4 3-7 3 7 5-4 2 11H2z" stroke-linejoin="round"/><path d="M4 20h16" stroke-linecap="round"/></svg>
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
                                 </div>
-                                <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Inclusief proefkapsel</span>
+                                <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Basis &amp; Vorm</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Bruidskapsel</h3>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Knippen &amp; Styling</h3>
                             <p class="text-sm text-muted leading-relaxed mb-5">
-                                Op jullie trouwdag wil je zorgeloos stralen met een kapsel dat de hele dag prachtig blijft zitten. Samen bespreken we tijdens een proefsessie jouw wensen, stijl en haaraccessoires.
+                                Een fris model of strakke puntjes met aandacht voor de natuurlijke valling van je haar, afgesloten met een verzorgende föhnstyling.
                             </p>
                             <ul class="space-y-2 text-xs text-espresso/85 mb-6 border-t border-blushdeep pt-4">
-                                <li class="flex justify-between"><span>Proefkapsel &amp; persoonlijk stijladvies</span><span class="font-semibold text-golddark">Inbegrepen</span></li>
-                                <li class="flex justify-between"><span>Bruidskapsel op de trouwdag</span><span class="font-semibold text-golddark">Op maat</span></li>
-                                <li class="flex justify-between"><span>Opsteken &amp; styling bruidsgasten</span><span class="font-semibold text-golddark">Mogelijk</span></li>
+                                <li class="flex justify-between"><span>Wassen, knippen &amp; drogen</span><span class="font-semibold text-golddark">Op maat</span></li>
+                                <li class="flex justify-between"><span>Föhnstyling &amp; slag</span><span class="font-semibold text-golddark">Inclusief</span></li>
+                                <li class="flex justify-between"><span>Persoonlijk advies</span><span class="font-semibold text-golddark">Eerlijk</span></li>
                             </ul>
                         </div>
-                        <button onclick="selectTreatmentAndScroll('Bruidskapsel')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                        <button onclick="selectTreatmentAndScroll('Knippen & Styling')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
                             Plan behandeling
                         </button>
                     </div>
 
-                    <div id="epileren" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
+                    <!-- Kaart 2: Kleuren & Highlights -->
+                    <div id="kleuren-highlights" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-blushsoft border border-gold/40 flex items-center justify-center text-gold">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.5 7.1 20l1.9-5.7-5-3.6 6.1-1.9L12 3z" stroke-linejoin="round"/></svg>
                                 </div>
-                                <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Natuurlijke vorm</span>
+                                <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Kleur &amp; Glans</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Epileren</h3>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Kleuren &amp; Highlights</h3>
                             <p class="text-sm text-muted leading-relaxed mb-5">
-                                Verzorgde, strak gevormde wenkbrauwen geven je gezicht direct een frisse, open uitstraling. Eenvoudig los te boeken of te combineren tijdens je knip- of kleurafspraak.
+                                Van een frisse uitgroeibehandeling tot zachte highlights of een volledige tint: we stemmen de kleur af op jouw huidtoon en haarconditie.
                             </p>
                             <ul class="space-y-2 text-xs text-espresso/85 mb-6 border-t border-blushdeep pt-4">
-                                <li class="flex justify-between"><span>Wenkbrauwen epileren &amp; in vorm brengen</span><span class="font-semibold text-golddark">Nauwkeurig</span></li>
-                                <li class="flex justify-between"><span>Wenkbrauwen verven</span><span class="font-semibold text-golddark">Natuurlijke tint</span></li>
-                                <li class="flex justify-between"><span>Combinatie met kappersbezoek</span><span class="font-semibold text-golddark">Direct mogelijk</span></li>
+                                <li class="flex justify-between"><span>Uitgroei- of volledige kleuring</span><span class="font-semibold text-golddark">Op maat</span></li>
+                                <li class="flex justify-between"><span>Highlights &amp; tooncorrectie</span><span class="font-semibold text-golddark">Natuurlijk</span></li>
+                                <li class="flex justify-between"><span>Glansspoeling &amp; afwerking</span><span class="font-semibold text-golddark">Mogelijk</span></li>
                             </ul>
                         </div>
-                        <button onclick="selectTreatmentAndScroll('Epileren')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                        <button onclick="selectTreatmentAndScroll('Kleuren & Highlights')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
                             Plan behandeling
                         </button>
                     </div>
 
+                    <!-- Kaart 3: Haarverzorging -->
                     <div id="haarbehandelingen" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-5">
@@ -393,50 +421,30 @@
                                 </div>
                                 <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Herstel &amp; Glans</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Haarbehandelingen</h3>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Haarverzorging</h3>
                             <p class="text-sm text-muted leading-relaxed mb-5">
-                                Geef droog, pluizig of gekleurd haar een intensieve oppepper. Met voedende herstelmaskers en verzorgende behandelingen brengen wij glans, zachtheid en veerkracht terug.
+                                Geef droog of gekleurd haar extra souplesse met een voedend masker of herstelbehandeling tijdens je knip- of kleurafspraak.
                             </p>
                             <ul class="space-y-2 text-xs text-espresso/85 mb-6 border-t border-blushdeep pt-4">
-                                <li class="flex justify-between"><span>Intensief voedend haarmasker</span><span class="font-semibold text-golddark">Diepe hydratatie</span></li>
-                                <li class="flex justify-between"><span>Herstelbehandeling bij kleuring &amp; highlights</span><span class="font-semibold text-golddark">Beschermend</span></li>
-                                <li class="flex justify-between"><span>Knippen, kleuren &amp; föhnstyling</span><span class="font-semibold text-golddark">Op maat</span></li>
+                                <li class="flex justify-between"><span>Intensief voedend haarmasker</span><span class="font-semibold text-golddark">Hydraterend</span></li>
+                                <li class="flex justify-between"><span>Verzorging na kleuring</span><span class="font-semibold text-golddark">Beschermend</span></li>
+                                <li class="flex justify-between"><span>Te combineren met knippen</span><span class="font-semibold text-golddark">Direct</span></li>
                             </ul>
                         </div>
-                        <button onclick="selectTreatmentAndScroll('Haarbehandelingen')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                        <button onclick="selectTreatmentAndScroll('Haarverzorging & Masker')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
                             Plan behandeling
                         </button>
                     </div>
 
-                    <div id="hairextensions" class="bg-blushbg rounded-3xl p-7 sm:p-8 border border-gold/35 hover:border-gold transition shadow-2xs hover:shadow-md flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="w-12 h-12 rounded-2xl bg-blushsoft border border-gold/40 flex items-center justify-center text-gold">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.5 7.1 20l1.9-5.7-5-3.6 6.1-1.9L12 3z" stroke-linejoin="round"/></svg>
-                                </div>
-                                <span class="text-xs font-heading font-semibold uppercase tracking-wider text-golddark bg-blushsoft px-3 py-1 rounded-full border border-gold/30">Volume &amp; Lengte</span>
-                            </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2.5">Hairextensions</h3>
-                            <p class="text-sm text-muted leading-relaxed mb-5">
-                                Droom je van meer volume of prachtige extra lengte? Wij werken met hoogwaardig 100% echt haar dat onzichtbaar wordt afgestemd op jouw eigen haarkleur en structuur.
-                            </p>
-                            <ul class="space-y-2 text-xs text-espresso/85 mb-6 border-t border-blushdeep pt-4">
-                                <li class="flex justify-between"><span>Persoonlijk kleur- &amp; intakegesprek</span><span class="font-semibold text-golddark">Vrijblijvend</span></li>
-                                <li class="flex justify-between"><span>Volume- en verlengingsbehandeling</span><span class="font-semibold text-golddark">Op maat</span></li>
-                                <li class="flex justify-between"><span>Professioneel inzetten &amp; bijwerken</span><span class="font-semibold text-golddark">Zorgvuldig</span></li>
-                            </ul>
-                        </div>
-                        <button onclick="selectTreatmentAndScroll('Hairextensions')" class="w-full py-3.5 rounded-full bg-blushsoft hover:bg-gold text-espresso hover:text-white border border-gold/45 font-heading text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
-                            Plan behandeling
-                        </button>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Over Ons & Impressies -->
+        <!-- 3. Over Ons & Impressies (@hairbykiarax) met VOOR & NA Vergelijkingen -->
         <section id="over-ons" class="py-16 sm:py-24 bg-blushsoft/70 border-y border-gold/30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <!-- Introductie Over Ons met foto van Kiara -->
                 <div class="bg-ivory rounded-3xl p-7 sm:p-11 border border-gold/40 shadow-sm max-w-6xl mx-auto">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                         <div class="lg:col-span-5">
@@ -492,6 +500,7 @@
                     </div>
                 </div>
 
+                <!-- Impressies & Voor/Na Vergelijkingen (@hairbykiarax) -->
                 <div id="impressies" class="bg-ivory rounded-3xl p-7 sm:p-10 border border-gold/40 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
                         <div>
@@ -508,15 +517,27 @@
                         </a>
                     </div>
 
+                    <!-- Categorie Filterknoppen -->
                     <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter voor en na impressies op categorie">
-                        <button type="button" onclick="filterPortfolio('all', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-gold text-white font-heading text-xs font-semibold transition cursor-pointer">Alles</button>
-                        <button type="button" onclick="filterPortfolio('kleuring', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">Kleuring &amp; Highlights</button>
-                        <button type="button" onclick="filterPortfolio('styling', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">Styling &amp; Bruid</button>
-                        <button type="button" onclick="filterPortfolio('extensions', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">Extensions &amp; Verzorging</button>
+                        <button type="button" onclick="filterPortfolio('all', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-gold text-white font-heading text-xs font-semibold transition cursor-pointer">
+                            Alles
+                        </button>
+                        <button type="button" onclick="filterPortfolio('kleuring', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">
+                            Kleuring &amp; Highlights
+                        </button>
+                        <button type="button" onclick="filterPortfolio('styling', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">
+                            Knippen &amp; Styling
+                        </button>
+                        <button type="button" onclick="filterPortfolio('verzorging', this)" class="portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer">
+                            Verzorging
+                        </button>
                     </div>
 
+                    <!-- 4 Voor & Na Vergelijkingskaarten (voor-1.jpg / na-1.jpg t/m voor-4.jpg / na-4.jpg) -->
                     <div id="ba-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
+
                 </div>
+
             </div>
         </section>
 
@@ -536,15 +557,15 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <article class="bg-ivory rounded-3xl p-7 border border-gold/35 flex flex-col justify-between">
                         <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-blushsoft border border-gold/35 text-golddark font-heading text-[11px] font-semibold uppercase tracking-wider mb-4">Bruidsseizoen</span>
-                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3">Trouwplannen? Plan op tijd je proefkapsel</h3>
+                            <span class="inline-block px-3 py-1 rounded-full bg-blushsoft border border-gold/35 text-golddark font-heading text-[11px] font-semibold uppercase tracking-wider mb-4">Knippen &amp; Model</span>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3">Elke 6 tot 8 weken frisse punten</h3>
                             <p class="text-sm text-muted leading-relaxed">
-                                Ga je binnenkort trouwen? Plan je proefkapsel ruim van tevoren in, zodat we samen jouw ideale bruidslook kunnen samenstellen.
+                                Door regelmatig te laten bijknippen blijft je coupe in model en voorkom je gespleten punten.
                             </p>
                         </div>
                         <div class="mt-6 pt-4 border-t border-blushsoft flex items-center justify-between text-xs">
                             <span class="text-muted">Hair by Kiara</span>
-                            <button onclick="selectTreatmentAndScroll('Bruidskapsel')" class="text-golddark font-semibold hover:underline cursor-pointer">Proefkapsel plannen →</button>
+                            <button onclick="selectTreatmentAndScroll('Knippen & Styling')" class="text-golddark font-semibold hover:underline cursor-pointer">Afspraak plannen →</button>
                         </div>
                     </article>
 
@@ -594,17 +615,17 @@
                 <div class="space-y-3.5" id="faq-accordion">
                     <div class="rounded-2xl bg-blushbg border border-gold/35 overflow-hidden">
                         <button type="button" onclick="toggleFaqItem(this)" aria-expanded="true" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer">
-                            <span class="font-serif text-xl font-bold text-espresso">Hoe ver van tevoren kan ik een bruidskapsel boeken?</span>
+                            <span class="font-serif text-xl font-bold text-espresso">Hoe vaak kan ik het beste laten knippen of kleuren?</span>
                             <span class="faq-icon text-gold font-heading text-lg font-bold shrink-0">−</span>
                         </button>
                         <div class="faq-panel px-6 pb-5 text-sm text-muted leading-relaxed border-t border-blushdeep/70 pt-3.5">
-                            We raden aan om je bruidskapsel <strong>3 tot 6 maanden</strong> van tevoren (en bij drukke trouwmaanden liever nog iets eerder) vast te leggen. Zo plannen we ruim op tijd een proefkapsel in en reserveren we de trouwdag zelf.
+                            Gemiddeld is <strong>6 tot 8 weken</strong> een fijne richtlijn voor het bijwerken van een coupe of uitgroei, al hangt dit af van je haargroei en gekozen tint.
                         </div>
                     </div>
 
                     <div class="rounded-2xl bg-blushbg border border-gold/35 overflow-hidden">
                         <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer">
-                            <span class="font-serif text-xl font-bold text-espresso">Kan ik eerst vrijblijvend advies krijgen over haarkleur of extensions?</span>
+                            <span class="font-serif text-xl font-bold text-espresso">Kan ik eerst advies krijgen over een nieuwe haarkleur of highlights?</span>
                             <span class="faq-icon text-gold font-heading text-lg font-bold shrink-0">+</span>
                         </button>
                         <div class="faq-panel hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-blushdeep/70 pt-3.5">
@@ -614,11 +635,11 @@
 
                     <div class="rounded-2xl bg-blushbg border border-gold/35 overflow-hidden">
                         <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer">
-                            <span class="font-serif text-xl font-bold text-espresso">Kan ik wenkbrauwen epileren combineren met een haarbehandeling?</span>
+                            <span class="font-serif text-xl font-bold text-espresso">Kan ik een voedend masker combineren met knippen of kleuren?</span>
                             <span class="faq-icon text-gold font-heading text-lg font-bold shrink-0">+</span>
                         </button>
                         <div class="faq-panel hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-blushdeep/70 pt-3.5">
-                            Zeker. Geef bij je boeking of opmerking aan dat je epileren (en eventueel verven) wilt combineren met je knip-, kleur- of verzorgingsafspraak, dan houden we daar direct rekening mee in de planning.
+                            Ja, dat kan direct tijdens je afspraak. Geef bij je voorkeur of opmerking aan dat je extra verzorging wilt, dan plannen we daar rekening mee.
                         </div>
                     </div>
 
@@ -645,19 +666,24 @@
             </div>
         </section>
 
-        <!-- 5. Contact & Afspraak maken -->
+        <!-- 5. Contact, Aanpasbare Openingstijden, SOCIALS (QR-code) & Afspraak maken -->
         <section id="contact" class="py-16 sm:py-24 bg-blushsoft/75 border-t border-gold/35">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Linkerkolom: Contactgegevens, Openingstijden & SOCIALS -->
                     <div class="lg:col-span-5 space-y-6">
                         <div>
                             <span class="font-heading text-xs font-semibold uppercase tracking-[0.22em] text-gold">Contact &amp; Locatie</span>
-                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">Bezoek Hair by Kiara</h2>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                                Bezoek Hair by Kiara
+                            </h2>
                             <p class="text-sm text-muted mt-2 leading-relaxed">
                                 Neem gerust contact op voor vragen, advies of het inplannen van jouw afspraak in Rijen.
                             </p>
                         </div>
 
+                        <!-- Adres, Telefoon, WhatsApp & E-mail -->
                         <div class="space-y-3">
                             <a href="https://www.google.com/maps/search/?api=1&query=Zaaren+100+5122+GC+Rijen" target="_blank" rel="noopener" class="flex items-start gap-4 bg-ivory hover:bg-blushbg p-4 rounded-2xl border border-gold/35 transition">
                                 <div class="w-10 h-10 rounded-xl bg-blushsoft border border-gold/35 flex items-center justify-center text-gold shrink-0">
@@ -703,6 +729,7 @@
                             </a>
                         </div>
 
+                        <!-- Aanpasbare Openingstijden Blok -->
                         <div class="bg-ivory rounded-2xl p-5 border border-gold/40">
                             <div class="flex items-center justify-between mb-3">
                                 <h3 class="font-serif text-xl font-bold text-espresso">Openingstijden</h3>
@@ -711,6 +738,7 @@
                             <ul id="contact-opening-hours" class="space-y-1.5 text-xs sm:text-sm"></ul>
                         </div>
 
+                        <!-- SOCIALS met direct gerenderde inline SVG QR-code -->
                         <div class="pt-1">
                             <h3 class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-espresso mb-3">SOCIALS</h3>
                             <div class="bg-ivory rounded-2xl p-5 border border-gold/45 flex flex-col sm:flex-row items-center gap-5 shadow-2xs">
@@ -733,6 +761,7 @@
                         </div>
                     </div>
 
+                    <!-- Rechterkolom: Interactief Afspraakformulier -->
                     <div id="afspraak-formulier" class="lg:col-span-7 scroll-mt-24">
                         <div class="bg-ivory rounded-3xl p-7 sm:p-10 border border-gold/45 shadow-sm">
                             <span class="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-gold">Online Aanvragen</span>
@@ -762,11 +791,10 @@
                                     <div>
                                         <label for="booking-service" class="block font-heading text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Gewenste behandeling *</label>
                                         <select id="booking-service" name="behandeling" class="w-full px-4 py-3 rounded-xl bg-blushbg border border-blushdeep text-sm text-espresso focus:outline-none focus:border-gold">
-                                            <option value="Bruidskapsel">Bruidskapsel</option>
-                                            <option value="Epileren">Epileren</option>
-                                            <option value="Haarbehandelingen">Haarbehandelingen</option>
-                                            <option value="Hairextensions">Hairextensions</option>
-                                            <option value="Knippen, Kleuren & Styling">Knippen, Kleuren &amp; Styling</option>
+                                            <option value="Knippen & Styling">Knippen &amp; Styling</option>
+                                            <option value="Kleuren & Highlights">Kleuren &amp; Highlights</option>
+                                            <option value="Knippen & Kleuren">Knippen &amp; Kleuren</option>
+                                            <option value="Haarverzorging & Masker">Haarverzorging &amp; Masker</option>
                                         </select>
                                     </div>
                                 </div>
@@ -796,21 +824,26 @@
                                     </div>
                                 </div>
 
+                                <!-- Directe Bevestigingsmelding -->
                                 <div id="booking-feedback" role="status" aria-live="polite" class="hidden p-4 rounded-2xl bg-blushsoft border border-gold/50 text-espresso text-sm text-center">
                                     Bedankt! Je afspraakaanvraag bij <strong>Hair by Kiara</strong> (Zaaren 100, Rijen) is ontvangen. Wij nemen zo snel mogelijk contact met je op.
                                 </div>
                             </form>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
+
     </main>
 
-    <!-- Voettekst -->
+    <!-- Voettekst / Footer -->
     <footer class="bg-espresso text-blushbg/90 pt-14 pb-8 border-t border-gold/45">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-blushbg/15">
+                
+                <!-- Rond Logo & Slogan -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-14 h-14 rounded-full shrink-0 overflow-hidden border-2 border-gold bg-blushsoft logo-glow">
@@ -831,19 +864,20 @@
                     </p>
                 </div>
 
+                <!-- Navigatie -->
                 <div>
                     <h4 class="font-serif text-xl font-semibold text-white mb-4">Snelle Links</h4>
                     <ul class="space-y-2 text-sm text-blushbg/75">
                         <li><a href="#home" class="hover:text-goldlight transition">Home</a></li>
-                        <li><a href="#bruidskapsel" class="hover:text-goldlight transition">Bruidskapsel</a></li>
-                        <li><a href="#epileren" class="hover:text-goldlight transition">Epileren</a></li>
-                        <li><a href="#haarbehandelingen" class="hover:text-goldlight transition">Haarbehandelingen</a></li>
-                        <li><a href="#hairextensions" class="hover:text-goldlight transition">Hairextensions</a></li>
+                        <li><a href="#knippen-styling" class="hover:text-goldlight transition">Knippen &amp; Styling</a></li>
+                        <li><a href="#kleuren-highlights" class="hover:text-goldlight transition">Kleuren &amp; Highlights</a></li>
+                        <li><a href="#haarbehandelingen" class="hover:text-goldlight transition">Haarverzorging</a></li>
                         <li><a href="#over-ons" class="hover:text-goldlight transition">Over ons &amp; Voor/Na</a></li>
                         <li><a href="#contact" class="hover:text-goldlight transition">Contact &amp; Afspraak</a></li>
                     </ul>
                 </div>
 
+                <!-- Contact & Openingstijden -->
                 <div>
                     <h4 class="font-serif text-xl font-semibold text-white mb-4">Contactgegevens</h4>
                     <ul class="space-y-2.5 text-sm text-blushbg/75">
@@ -854,6 +888,7 @@
                         <li id="footer-hours-summary" class="pt-2 text-xs text-goldlight">Di, Wo, Vr: 09:00-18:00 | Do: 09:00-21:00 | Za: 09:00-17:00</li>
                     </ul>
                 </div>
+
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-blushbg/60 gap-4">
@@ -865,9 +900,11 @@
         </div>
     </footer>
 
+    <!-- Zelfstandige Logica: Ronde K-Fallback, Aanpasbare Openingstijden, QR-code, Voor/Na & Formulier -->
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
+        // Centrale configuratie voor aanpasbare openingstijden
         const SALON_OPENING_HOURS = [
             { day: 'Maandag', time: 'Gesloten', closed: true },
             { day: 'Dinsdag', time: '09:00 – 18:00', closed: false },
@@ -894,9 +931,15 @@
                     `;
                 }).join('');
             });
+
+            const summaryEl = document.getElementById('footer-hours-summary');
+            if (summaryEl) {
+                summaryEl.textContent = 'Di, Wo, Vr: 09:00-18:00 | Do: 09:00-21:00 | Za: 09:00-17:00';
+            }
         }
         renderOpeningHours();
 
+        // Veilige fallback naar een rond gouden K-embleem wanneer het Instagram-logo niet laadt
         function applyRoundLogoFallback(imgEl) {
             if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
             imgEl.dataset.fallbackApplied = 'true';
@@ -908,6 +951,7 @@
             }
         }
 
+        // Direct scannbare inline SVG QR-code (Version 3 Byte-mode, ECC Level L) voor @hairbykiarax
         (function renderInlineSvgQRCodes() {
             const url = 'https://www.instagram.com/hairbykiarax?gwpx=and5bWd2bG94b2d3';
             const size = 29;
@@ -1076,25 +1120,38 @@
             });
         })();
 
+        // Voor & Na weergave wisselen
         function setCardState(cardEl, state, isManual = false) {
             if (!cardEl) return;
-            if (isManual) cardEl.dataset.manualLock = 'true';
+            if (isManual) {
+                cardEl.dataset.manualLock = 'true';
+            }
             cardEl.dataset.viewState = state;
             const beforeLayer = cardEl.querySelector('.ba-before-layer');
             const btnVoor = cardEl.querySelector('.btn-state-voor');
             const btnNa = cardEl.querySelector('.btn-state-na');
 
             if (beforeLayer) {
-                beforeLayer.classList.toggle('opacity-100', state === 'voor');
-                beforeLayer.classList.toggle('opacity-0', state !== 'voor');
+                if (state === 'voor') {
+                    beforeLayer.classList.remove('opacity-0');
+                    beforeLayer.classList.add('opacity-100');
+                } else {
+                    beforeLayer.classList.remove('opacity-100');
+                    beforeLayer.classList.add('opacity-0');
+                }
             }
+
             if (btnVoor && btnNa) {
                 if (state === 'voor') {
-                    btnVoor.className = 'btn-state-voor px-3 py-1 rounded-full bg-espresso text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer';
-                    btnNa.className = 'btn-state-na px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft text-espresso border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer';
+                    btnVoor.classList.remove('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                    btnVoor.classList.add('bg-espresso', 'text-white');
+                    btnNa.classList.remove('bg-gold', 'text-white');
+                    btnNa.classList.add('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
                 } else {
-                    btnNa.className = 'btn-state-na px-3 py-1 rounded-full bg-gold text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer';
-                    btnVoor.className = 'btn-state-voor px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft text-espresso border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer';
+                    btnNa.classList.remove('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
+                    btnNa.classList.add('bg-gold', 'text-white');
+                    btnVoor.classList.remove('bg-espresso', 'text-white');
+                    btnVoor.classList.add('bg-ivory', 'text-espresso', 'hover:bg-blushsoft');
                 }
             }
         }
@@ -1104,23 +1161,33 @@
             setCardState(card, state, true);
         }
 
+        // Uitklapbaar zijmenu rechts openen/sluiten
         function toggleSideDrawer() {
             const drawer = document.getElementById('side-drawer');
             const overlay = document.getElementById('side-drawer-overlay');
             const isOpen = !drawer.classList.contains('translate-x-full');
-            drawer.classList.toggle('translate-x-full', isOpen);
-            overlay.classList.toggle('hidden', isOpen);
+
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
         }
 
+        // Mobiel menu openen/sluiten
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
+        // Mobiel submenu Behandelingen openen/sluiten
         function toggleMobileSubmenu() {
             document.getElementById('mobile-submenu').classList.toggle('hidden');
             document.getElementById('mobile-submenu-icon').classList.toggle('rotate-180');
         }
 
+        // Pre-selecteer behandeling en scroll soepel naar het afspraakformulier
         function selectTreatmentAndScroll(treatmentName) {
             const select = document.getElementById('booking-service');
             const formContainer = document.getElementById('afspraak-formulier');
@@ -1132,28 +1199,39 @@
                     }
                 }
             }
-            if (formContainer) formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (formContainer) {
+                formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
+        // Categoriefilter voor de Voor & Na impressiegalerij
         function filterPortfolio(category, activeBtn) {
             document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
-                btn.className = 'portfolio-filter-btn px-4 py-2 rounded-full bg-blushsoft hover:bg-blushdeep text-espresso border border-gold/35 font-heading text-xs font-semibold transition cursor-pointer';
+                btn.classList.remove('bg-gold', 'text-white');
+                btn.classList.add('bg-blushsoft', 'text-espresso', 'border', 'border-gold/35');
             });
             if (activeBtn) {
-                activeBtn.className = 'portfolio-filter-btn px-4 py-2 rounded-full bg-gold text-white font-heading text-xs font-semibold transition cursor-pointer';
+                activeBtn.classList.remove('bg-blushsoft', 'text-espresso', 'border', 'border-gold/35');
+                activeBtn.classList.add('bg-gold', 'text-white');
             }
+
             document.querySelectorAll('.portfolio-card').forEach(card => {
                 const cardCat = card.getAttribute('data-category');
-                card.classList.toggle('hidden', !(category === 'all' || cardCat === category));
+                if (category === 'all' || cardCat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
             });
         }
 
+        // Formuliergegevens uitlezen
         function getBookingData() {
             return {
                 name: (document.getElementById('booking-name')?.value || '').trim(),
                 phone: (document.getElementById('booking-phone')?.value || '').trim(),
                 email: (document.getElementById('booking-email')?.value || '').trim(),
-                service: document.getElementById('booking-service')?.value || 'Bruidskapsel',
+                service: document.getElementById('booking-service')?.value || 'Knippen & Styling',
                 datetime: (document.getElementById('booking-datetime')?.value || '').trim(),
                 notes: (document.getElementById('booking-notes')?.value || '').trim(),
             };
@@ -1161,6 +1239,7 @@
 
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mrpkyajw';
 
+        // Verstuur afspraakaanvraag via Formspree naar hairbykiara@outlook.com
         async function handleBookingSubmit(event) {
             event.preventDefault();
             const form = event.target;
@@ -1193,6 +1272,7 @@
             }
         }
 
+        // Verstuur afspraakaanvraag via WhatsApp
         function sendBookingViaWhatsApp() {
             const { name, phone, email, service, datetime, notes } = getBookingData();
             const message = [
@@ -1208,6 +1288,7 @@
             window.open(`https://wa.me/31644329708?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
         }
 
+        // Verstuur afspraakaanvraag via E-mail
         function sendBookingViaEmail() {
             const { name, phone, email, service, datetime, notes } = getBookingData();
             const subject = `Afspraakaanvraag Hair by Kiara – ${service}`;
@@ -1228,7 +1309,9 @@
 
             window.location.href = `mailto:hairbykiara@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
-
+    </script>
+    <script>
+        // Elke kaart heeft zijn eigen vaste Voor & Na kapsel (bijgewerkt voor knippen, kleuren & verzorging)
         const BA_CARDS = [
             {
                 id: 'kleuring',
@@ -1244,29 +1327,29 @@
             {
                 id: 'styling',
                 category: 'styling',
-                categoryLabel: 'Styling & Bruid',
-                title: 'Elegante Bruidslook & Waves',
-                caption: 'Langdurige hold en zachte slag afgestemd op outfit en gelegenheid.',
+                categoryLabel: 'Knippen & Styling',
+                title: 'Fris Model & Zachte Slag',
+                caption: 'Verzorgde coupe in model geknipt en afgestyled met natuurlijke beweging.',
                 beforeSrc: 'voor-2.jpg',
                 afterSrc: 'na-2.jpg',
                 beforeTitle: 'Ongestyled Haar Vooraf',
-                afterTitle: 'Verzorgde Bruids- & Feeststyling'
+                afterTitle: 'Fris Model & Föhnstyling'
             },
             {
-                id: 'extensions',
-                category: 'extensions',
-                categoryLabel: 'Extensions & Verzorging',
-                title: 'Onzichtbare Extensions op Maat',
-                caption: 'Natuurlijke integratie in kleur en structuur voor meer volume of lengte.',
+                id: 'kleuring-verzorging',
+                category: 'kleuring',
+                categoryLabel: 'Kleuring & Verzorging',
+                title: 'Zachte Blow-out & Glans',
+                caption: 'Natuurlijke beweging en verzorging afgestemd op de structuur van je haar.',
                 beforeSrc: 'voor-3.jpg',
                 afterSrc: 'na-3.jpg',
-                beforeTitle: 'Fijner of Korter Haar',
-                afterTitle: 'Volheid & Extra Lengte'
+                beforeTitle: 'Voor de Behandeling',
+                afterTitle: 'Zachte Glans & Volume'
             },
             {
                 id: 'verzorging',
-                category: 'extensions',
-                categoryLabel: 'Extensions & Verzorging',
+                category: 'verzorging',
+                categoryLabel: 'Verzorging',
                 title: 'Diepe Verzorging & Herstelmasker',
                 caption: 'Meer souplesse, minder pluis en een gezonde uitstraling van aanzet tot punt.',
                 beforeSrc: 'voor-4.jpg',
@@ -1280,56 +1363,68 @@
             const container = document.getElementById('ba-gallery-grid');
             if (!container) return;
 
-            container.innerHTML = BA_CARDS.map((card, cIdx) => `
-                <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/45 bg-blushbg p-5 sm:p-6 flex flex-col justify-between shadow-2xs h-full" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="voor" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
-                    <div class="flex flex-col flex-1">
-                        <div class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden select-none bg-ivory/80 border border-gold/25 flex items-center justify-center shrink-0">
-                            <div class="absolute inset-0 w-full h-full flex items-center justify-center p-1">
-                                <img
-                                    src="${card.afterSrc}"
-                                    alt="Na behandeling – ${card.title}"
-                                    class="ba-after-img max-h-full max-w-full w-auto h-auto object-contain rounded-xl block"
-                                    onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
-                                />
-                                <div class="ba-after-fallback hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
-                                    <p class="font-serif text-lg font-bold text-espresso mt-2">${card.afterTitle}</p>
-                                </div>
-                            </div>
-                            <div class="ba-before-layer absolute inset-0 w-full h-full flex items-center justify-center p-1 bg-ivory/80 opacity-100 transition-opacity duration-[1800ms] ease-in-out pointer-events-none">
-                                <img
-                                    src="${card.beforeSrc}"
-                                    alt="Voor behandeling – ${card.title}"
-                                    class="ba-before-img max-h-full max-w-full w-auto h-auto object-contain rounded-xl block"
-                                    onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
-                                />
-                                <div class="ba-before-fallback hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
-                                    <p class="font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pt-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-2.5">
-                                    <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">${card.categoryLabel}</span>
-                                    <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" onclick="toggleCardState(this, 'voor')" class="btn-state-voor px-3 py-1 rounded-full bg-espresso text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Voor</button>
-                                        <button type="button" onclick="toggleCardState(this, 'na')" class="btn-state-na px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft text-espresso border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Na</button>
+            container.innerHTML = BA_CARDS.map((card, cIdx) => {
+                return `
+                    <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/45 bg-blushbg p-5 sm:p-6 flex flex-col justify-between shadow-2xs h-full" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="voor" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
+                        <div class="flex flex-col flex-1">
+                            <!-- Afgerond fotovlak met ruimte rondom & originele beeldverhouding -->
+                            <div class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden select-none bg-ivory/80 border border-gold/25 flex items-center justify-center shrink-0">
+                                <!-- NA-laag -->
+                                <div class="absolute inset-0 w-full h-full flex items-center justify-center p-1">
+                                    <img
+                                        src="${card.afterSrc}"
+                                        alt="Na behandeling – ${card.title}"
+                                        class="ba-after-img max-h-full max-w-full w-auto h-auto object-contain rounded-xl block"
+                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                    <div class="ba-after-fallback hidden w-full h-full bg-gradient-to-br from-blushsoft via-ivory to-blushdeep p-6 flex flex-col items-center justify-center text-center">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-gold text-white font-heading text-[10px] font-bold uppercase tracking-wider">Na</span>
+                                        <span class="ba-after-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-golddark">${card.afterSrc}</span>
+                                        <p class="ba-after-title font-serif text-lg font-bold text-espresso mt-2">${card.afterTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-after-file-txt font-semibold">${card.afterSrc}</span> in dezelfde map</p>
                                     </div>
                                 </div>
-                                <h4 class="font-serif text-xl font-bold text-espresso leading-snug">${card.title}</h4>
+
+                                <!-- VOOR-laag (langzaam en vloeiend overvloeien tussen Voor en Na) -->
+                                <div class="ba-before-layer absolute inset-0 w-full h-full flex items-center justify-center p-1 bg-ivory/80 opacity-100 transition-opacity duration-[1800ms] ease-in-out pointer-events-none">
+                                    <img
+                                        src="${card.beforeSrc}"
+                                        alt="Voor behandeling – ${card.title}"
+                                        class="ba-before-img max-h-full max-w-full w-auto h-auto object-contain rounded-xl block"
+                                        onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                    <div class="ba-before-fallback hidden w-full h-full bg-gradient-to-br from-blushdeep/80 via-blushbg to-blushsoft p-6 flex flex-col items-center justify-center text-center">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white font-heading text-[10px] font-bold uppercase tracking-wider">Voor</span>
+                                        <span class="ba-before-file mt-2 px-3 py-1 rounded-full bg-ivory border border-gold/45 font-mono text-xs font-semibold text-espresso">${card.beforeSrc}</span>
+                                        <p class="ba-before-title font-serif text-lg font-bold text-espresso mt-2">${card.beforeTitle}</p>
+                                        <p class="text-[11px] text-muted mt-0.5">Plaats <span class="ba-before-file-txt font-semibold">${card.beforeSrc}</span> in dezelfde map</p>
+                                    </div>
+                                </div>
                             </div>
-                            <p class="text-xs text-muted mt-2 leading-relaxed">${card.caption}</p>
+
+                            <!-- Tekstblok onder elke foto -->
+                            <div class="pt-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                        <span class="text-[10px] font-heading uppercase tracking-widest text-golddark font-semibold">${card.categoryLabel}</span>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <button type="button" onclick="toggleCardState(this, 'voor')" class="btn-state-voor px-3 py-1 rounded-full bg-espresso text-white border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Voor</button>
+                                            <button type="button" onclick="toggleCardState(this, 'na')" class="btn-state-na px-3 py-1 rounded-full bg-ivory hover:bg-blushsoft text-espresso border border-gold/40 text-[11px] font-heading font-semibold transition cursor-pointer">Na</button>
+                                        </div>
+                                    </div>
+                                    <h4 class="font-serif text-xl font-bold text-espresso leading-snug">${card.title}</h4>
+                                </div>
+                                <p class="text-xs text-muted mt-2 leading-relaxed">${card.caption}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         renderBaGallery();
 
+        // Langzaam en rustig overvloeien van Voor naar Na om de 4,2 seconden
         setInterval(() => {
             document.querySelectorAll('.portfolio-card').forEach(card => {
                 if (card.classList.contains('hidden')) return;
