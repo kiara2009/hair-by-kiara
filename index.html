@@ -58,6 +58,33 @@
         .gold-pill:hover {
             background: linear-gradient(135deg, #9E782B 0%, #C59B43 55%, #8A6721 100%);
         }
+        /* Stijlvolle schuifbalk voor Voor & Na vergelijkingen */
+        input[type="range"].ba-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: ew-resize;
+        }
+        input[type="range"].ba-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #DFBE73, #C59B43, #9E782B);
+            border: 3px solid #FFFCFC;
+            box-shadow: 0 4px 12px rgba(56, 43, 43, 0.28);
+            cursor: ew-resize;
+        }
+        input[type="range"].ba-slider::-moz-range-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #DFBE73, #C59B43, #9E782B);
+            border: 3px solid #FFFCFC;
+            box-shadow: 0 4px 12px rgba(56, 43, 43, 0.28);
+            cursor: ew-resize;
+        }
     </style>
 </head>
 <body class="bg-blushbg text-espresso font-sans antialiased selection:bg-blushdeep selection:text-espresso">
@@ -285,7 +312,7 @@
     <!-- Hoofdinhoud -->
     <main id="home">
 
-        <!-- 1. Rustige Welkomstsectie -->
+        <!-- 1. Rustige Welkomstsectie (Zonder achtergrondfoto of grote headerfoto) -->
         <section class="relative overflow-hidden bg-gradient-to-b from-blushsoft via-blushbg to-ivory border-b border-gold/30">
             <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blushdeep/45 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-goldlight/20 blur-3xl pointer-events-none"></div>
@@ -350,7 +377,7 @@
             </div>
         </section>
 
-        <!-- 2. Behandelingen -->
+        <!-- 2. Behandelingen (4 stijlvolle kaarten met directe pre-selectie) -->
         <section id="behandelingen" class="py-16 sm:py-24 bg-ivory">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-14">
@@ -534,9 +561,12 @@
                     </div>
 
                     <!-- 4 Voor & Na Vergelijkingskaarten (voor-1.jpg / na-1.jpg t/m voor-4.jpg / na-4.jpg) -->
+                    <!-- 4 Voor & Na Vergelijkingskaarten met automatische wissel en klikbaar lijstje per kaart -->
                     <div id="ba-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
 
-                </div>
+
+
+                    </div>
 
             </div>
         </section>
@@ -825,7 +855,7 @@
                                 </div>
 
                                 <!-- Directe Bevestigingsmelding -->
-                                <div id="booking-feedback" role="status" aria-live="polite" class="hidden p-4 rounded-2xl bg-blushsoft border border-gold/50 text-espresso text-sm text-center">
+                                <div id="booking-feedback" class="hidden p-4 rounded-2xl bg-blushsoft border border-gold/50 text-espresso text-sm text-center">
                                     Bedankt! Je afspraakaanvraag bij <strong>Hair by Kiara</strong> (Zaaren 100, Rijen) is ontvangen. Wij nemen zo snel mogelijk contact met je op.
                                 </div>
                             </form>
@@ -917,7 +947,7 @@
 
         function renderOpeningHours() {
             const targets = ['drawer-opening-hours', 'contact-opening-hours'];
-            targets.forEach((id) => {
+            targets.forEach((id, idx) => {
                 const container = document.getElementById(id);
                 if (!container) return;
                 container.innerHTML = SALON_OPENING_HOURS.map((item, i) => {
@@ -1120,7 +1150,7 @@
             });
         })();
 
-        // Voor & Na weergave wisselen
+        // Voor & Na weergave wisselen (zonder schuifbalk of 50/50)
         function setCardState(cardEl, state, isManual = false) {
             if (!cardEl) return;
             if (isManual) {
@@ -1310,52 +1340,52 @@
             window.location.href = `mailto:hairbykiara@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
     </script>
-    <script>
-        // Elke kaart heeft zijn eigen vaste Voor & Na kapsel (bijgewerkt voor knippen, kleuren & verzorging)
+<script>
+        // Elke kaart heeft zijn eigen vaste Voor & Na kapsel (1 vrouw / 1 look per vak)
         const BA_CARDS = [
             {
-                id: 'kleuring',
-                category: 'kleuring',
-                categoryLabel: 'Kleuring & Highlights',
-                title: 'Zachte Highlights & Natuurlijke Glans',
-                caption: 'Naadloze overgang en frisse glans met verzorgende nabehandeling.',
+                id: 'permanent',
+                category: 'styling',
+                categoryLabel: 'Permanent & Styling',
+                title: 'Zachte Slag & Volume na Permanent',
+                caption: 'Lichte beweging en volume na een permanentbehandeling, afgewerkt in een schouderlang model.',
                 beforeSrc: 'voor-1.jpg',
                 afterSrc: 'na-1.jpg',
-                beforeTitle: 'Uitgroei & Doffe Lengtes',
-                afterTitle: 'Stralende Kleur & Glans'
+                beforeTitle: 'Permanentwikkeling',
+                afterTitle: 'Zachte Slag & Volume'
             },
             {
                 id: 'styling',
                 category: 'styling',
                 categoryLabel: 'Knippen & Styling',
-                title: 'Fris Model & Zachte Slag',
-                caption: 'Verzorgde coupe in model geknipt en afgestyled met natuurlijke beweging.',
+                title: 'Soepelere Lengtes & Zachte Slag',
+                caption: 'Minder pluis, een rustiger aanzet en een verzorgde slag in de punten na knippen en föhnen.',
                 beforeSrc: 'voor-2.jpg',
                 afterSrc: 'na-2.jpg',
-                beforeTitle: 'Ongestyled Haar Vooraf',
-                afterTitle: 'Fris Model & Föhnstyling'
+                beforeTitle: 'Onrustige Slag & Pluis',
+                afterTitle: 'Soepelere Lengtes & Slag'
             },
             {
-                id: 'kleuring-verzorging',
+                id: 'kleuring',
                 category: 'kleuring',
-                categoryLabel: 'Kleuring & Verzorging',
-                title: 'Zachte Blow-out & Glans',
-                caption: 'Natuurlijke beweging en verzorging afgestemd op de structuur van je haar.',
+                categoryLabel: 'Kleuring & Styling',
+                title: 'Egalere Tint & Gladde Glans',
+                caption: 'Zachtere overgangen in de lengtes en een gladde, verzorgde afwerking met glans.',
                 beforeSrc: 'voor-3.jpg',
                 afterSrc: 'na-3.jpg',
-                beforeTitle: 'Voor de Behandeling',
-                afterTitle: 'Zachte Glans & Volume'
+                beforeTitle: 'Voorbereiding & Kleuring',
+                afterTitle: 'Egalere Tint & Glans'
             },
             {
-                id: 'verzorging',
-                category: 'verzorging',
-                categoryLabel: 'Verzorging',
-                title: 'Diepe Verzorging & Herstelmasker',
-                caption: 'Meer souplesse, minder pluis en een gezonde uitstraling van aanzet tot punt.',
+                id: 'highlights',
+                category: 'kleuring',
+                categoryLabel: 'Kleuring & Highlights',
+                title: 'Warme Nuances & Meer Diepte',
+                caption: 'Subtiele karamel- en goudtinten met een verzorgde, natuurlijke valling rond het gezicht.',
                 beforeSrc: 'voor-4.jpg',
                 afterSrc: 'na-4.jpg',
-                beforeTitle: 'Droge Punten & Pluis',
-                afterTitle: 'Soepel & Intensief Gevoed'
+                beforeTitle: 'Basis & Eerste Banen',
+                afterTitle: 'Warme Nuances & Diepte'
             }
         ];
 
@@ -1367,7 +1397,7 @@
                 return `
                     <div class="portfolio-card rounded-3xl overflow-hidden border border-gold/45 bg-blushbg p-5 sm:p-6 flex flex-col justify-between shadow-2xs h-full" data-category="${card.category}" data-card-index="${cIdx}" data-view-state="voor" onmouseenter="this.dataset.hovered='true'" onmouseleave="this.dataset.hovered='false'">
                         <div class="flex flex-col flex-1">
-                            <!-- Afgerond fotovlak met ruimte rondom & originele beeldverhouding -->
+                            <!-- Afgerond fotovlak met ruimte rondom & originele beeldverhouding (zoals v9-screenshot) -->
                             <div class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden select-none bg-ivory/80 border border-gold/25 flex items-center justify-center shrink-0">
                                 <!-- NA-laag -->
                                 <div class="absolute inset-0 w-full h-full flex items-center justify-center p-1">
@@ -1424,7 +1454,7 @@
 
         renderBaGallery();
 
-        // Langzaam en rustig overvloeien van Voor naar Na om de 4,2 seconden
+        // Langzaam en rustig overvloeien van Voor naar Na (pauzeert wanneer een bezoeker zelf klikt of eroverheen zweeft)
         setInterval(() => {
             document.querySelectorAll('.portfolio-card').forEach(card => {
                 if (card.classList.contains('hidden')) return;
@@ -1434,6 +1464,7 @@
                 setCardState(card, nextState, false);
             });
         }, 4200);
+
 
         function toggleFaqItem(btnEl) {
             const item = btnEl.closest('div');
@@ -1445,6 +1476,6 @@
             if (icon) icon.textContent = isOpen ? '+' : '−';
             btnEl.setAttribute('aria-expanded', String(!isOpen));
         }
-    </script>
+</script>
 </body>
 </html>
